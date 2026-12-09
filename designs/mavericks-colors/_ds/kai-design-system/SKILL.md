@@ -1,20 +1,20 @@
 ---
-name: kai-design-system-v4_withREA_claude
-description: KAI v4 with selected Claude UI interaction patterns: composition-safe confirmation, inspectable process states and reader-controlled live scrolling. Retains KAI v4 quiet base and signature visual language.
+name: kai-design-system
+description: KAI Design System pairs a quiet visual base and selective signature details with REA × Claude interaction patterns for composition-safe confirmation, inspectable process states and reader-controlled live scrolling.
 user-invocable: true
 ---
 
 Read the [README.md](./README.md) file within this skill, and explore the other available files.
-If creating visual artifacts (slides, mocks, throwaway prototypes, etc.), copy assets out and create static HTML files for the user to view. Choose the existing project's consumption mode explicitly: React product, static React prototype, or native HTML. Native HTML is a supported first-class mode and does not require React, the browser bundle, or a CDN. Use local styles, semantic elements and the HTML recipes in [examples/html-controls/](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/tree/main/examples/html-controls/). If working on production code, use the module entry or controlled vendoring appropriate to that mode.
+If creating visual artifacts (slides, mocks, throwaway prototypes, etc.), copy assets out and create static HTML files for the user to view. Choose the existing project's consumption mode explicitly: React product, static React prototype, or native HTML. Native HTML is a supported first-class mode and does not require React, the browser bundle, or a CDN. Use local styles, semantic elements and the HTML recipes in [examples/html-controls/](https://github.com/Kai1rving-2/kai-design-system/tree/main/examples/html-controls/). If working on production code, use the module entry or controlled vendoring appropriate to that mode.
 If the user invokes this skill without other guidance, ask what they want to build and use the source components or HTML preview as appropriate.
 
-This is the independent `kai-design-system-v4_withREA_claude` variant. Apply Claude-derived interaction ideas selectively. Keep KAI tokens, visual hierarchy and voice. See the variant section at the top of README.md before using ProcessDisclosure or StreamViewport.
+`kai-design-system` builds on KAI's quiet base. Apply Claude-derived interaction ideas selectively and keep KAI tokens, visual hierarchy and voice. See the interaction guidance in README.md before using ProcessDisclosure or StreamViewport.
 
-For the Dallas Mavericks template, use the self-contained [kai-mavericks](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/skills/kai-mavericks/SKILL.md) package. It carries local runtime, fonts and three themes; default to B 午夜蓝 unless the user chooses A or C. Cross-machine setup is documented in the [setup guide](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/docs/cross-machine-mavericks.md).
+For the Dallas Mavericks template, use the self-contained [kai-mavericks](https://github.com/Kai1rving-2/kai-design-system/blob/main/skills/kai-mavericks/SKILL.md) package. It carries local runtime, fonts and three themes; default to B 午夜蓝 unless the user chooses A or C. Cross-machine setup is documented in the [setup guide](https://github.com/Kai1rving-2/kai-design-system/blob/main/docs/cross-machine-mavericks.md).
 
 Version 4.3.0-rea.7 adds FilterChip, SegmentedControl and StatusBadge. Use real buttons with aria-pressed for filters and mutually exclusive action groups; do not add tab roles without complete tab behavior. Theme action foreground/background, hover, pressed and focus together; author Dallas colors in themes.json and generate/validate with scripts/themes.mjs. Keep product request scope/cancellation, permissions, storage and retry safety outside visual components. In HTML mode, native disabled, aria-busy, field associations and persistent errors are the page's responsibility; consult the local recipe rather than assuming CSS provides behavior. Do not hand-edit generated themes, bundles or vendored assets.
 
-This variant uses a three-step corner scale: small framed elements 8px, buttons 10px, and major framed surfaces 12px. Icon-only buttons are circular. Keep underlined inputs, table rules and editorial lines straight. Use the built-in `Icon` for semantic cues alongside text; an icon-only action must have a specific `aria-label`. Do not add emoji or scatter decorative symbols.
+Use the three-step corner scale with 8px for small framed elements, 10px for buttons and 12px for major framed surfaces. Icon-only buttons are circular. Keep underlined inputs, table rules and editorial lines straight. Use the built-in `Icon` for semantic cues alongside text; an icon-only action must have a specific `aria-label`. Do not add emoji or scatter decorative symbols.
 
 For navigation, do not underline links. Inline links use medium weight, restrained blue and a small direction mark (→ for internal, ↗ for external); hover adds a soft wash. Selected navigation uses a rounded wash. Keep keyboard focus outlines visible.
 The studio-home starting point contains working in-page destinations and a local search. Preserve its anchor semantics and use `aria-current="location"` for in-page navigation.

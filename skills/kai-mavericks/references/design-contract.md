@@ -36,6 +36,6 @@ pending 时同时设置 native disabled 与 aria-busy；捕获错误并在操作
 
 ## 本地验证
 
-直接打开 [HTML 起点](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/examples/html-controls/index.html)。检查筛选选中态、原生键盘操作、表单必填、pending 禁用、模拟失败后的持续提示、取消失败选项后重试，以及 live/stale/error 的文字与圆点同步。这个示例只有本地合成数据，不证明真实后端已经可用。
+直接打开 [HTML 起点](https://github.com/Kai1rving-2/kai-design-system/blob/main/examples/html-controls/index.html)。检查筛选选中态、原生键盘操作、表单必填、pending 禁用、模拟失败后的持续提示、取消失败选项后重试，以及 live/stale/error 的文字与圆点同步。这个示例只有本地合成数据，不证明真实后端已经可用。
 
 维护者运行 `npm run build`、`npm run check`、`npm test`、`npm run theme:check`。这些检查不能代替产品的窄屏、键盘和真实错误路径验收。

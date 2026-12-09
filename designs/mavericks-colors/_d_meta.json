@@ -2,14 +2,14 @@
   "type": "design",
   "designSystems": [
     {
-      "name": "kai-design-system-v4_withREA_claude",
-      "slug": "v4_withREA_claude",
+      "name": "kai-design-system",
+      "slug": "kai-design-system",
       "namespace": "KaiDesignSystemV4_3b9cf5",
-      "dsFolder": "_ds/v4_withREA_claude",
+      "dsFolder": "_ds/kai-design-system",
       "sourcePath": ""
     }
   ],
-  "primaryDesignSystem": "v4_withREA_claude",
+  "primaryDesignSystem": "kai-design-system",
   "createdAt": "2026-10-22T08:17:24.265Z",
   "updatedAt": "2026-10-22T08:24:25.283Z",
   "assets": {

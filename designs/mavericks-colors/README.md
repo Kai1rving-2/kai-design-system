@@ -1,6 +1,6 @@
 # KAI × Dallas · 配色探索 01
 
-以当前 KAI Design System v4_withREA_claude 为基础的三版配色预览。不是网站方案，不是官方球队品牌规范。
+以 KAI Design System 为基础的三版配色预览。
 
 ## 打开
 
@@ -22,7 +22,7 @@ rea.7 的主题改为 `themes.json` 单源生成 `themes.css`，并采用 Filter
 
 ## 设计来源
 
-本地源设计系统：../../ （v4_withREA_claude）。通过 baoyu-design 的 import-design-system.mjs 导入至 _ds/v4_withREA_claude/。三版颜色是本次原创候选，不声明为官方球队色值。
+源设计系统为仓库根目录的 `kai-design-system`。从仓库根目录运行 `node scripts/export-prototype.mjs designs/mavericks-colors/_ds/kai-design-system --mode static-react` 更新受管原型资源。三版颜色是本次原创候选，不声明为官方球队色值。
 
 ## 验证
 

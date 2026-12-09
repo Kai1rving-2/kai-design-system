@@ -1,15 +1,21 @@
 # 在另一台电脑使用 KAI 独行侠模板
 
-仓库：<https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude>
+仓库：<https://github.com/Kai1rving-2/kai-design-system>
 
-在线预览：<https://kai1rving-2.github.io/kai-design-system-v4_withREA_claude/designs/mavericks-colors/>
+在线预览：<https://kai1rving-2.github.io/kai-design-system/designs/mavericks-colors/>
 
 ## 在 Codex 中安装并调用
 
 在另一台电脑的 Codex 中发送：
 
 ```text
-请用 skill-installer 安装 https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/tree/main/skills/kai-mavericks
+请用 skill-installer 安装 https://github.com/Kai1rving-2/kai-design-system/tree/main/skills/kai-mavericks
+```
+
+也可以在终端安装。
+
+```sh
+npx skills add https://github.com/Kai1rving-2/kai-design-system/tree/main/skills/kai-mavericks --skill kai-mavericks
 ```
 
 这是仓库内的独立 Skill 目录，所需模板全部在该目录内；只安装这个子目录即可，无需本机旧目录或另一个设计 Skill。出现 `kai-mavericks` 后调用：
@@ -25,14 +31,14 @@ $kai-mavericks 用 B 午夜蓝，帮我做一个包含项目列表、搜索和�
 先克隆仓库（或在 GitHub 使用 Code → Download ZIP）：
 
 ```sh
-git clone https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude.git
-cd kai-design-system-v4_withREA_claude
+git clone https://github.com/Kai1rving-2/kai-design-system.git
+cd kai-design-system
 python3 skills/kai-mavericks/scripts/create-project.py ../my-mavericks --palette B
 cd ../my-mavericks
 python3 -m http.server 4311
 ```
 
-打开 <http://localhost:4311/>。新项目拥有自己的样式、运行库、字体和主题，不需要 Node.js、npm 或网络请求。Python 3 用于复制项目和提供本地 HTTP；Windows 可将 `python3` 换为已安装的 `py -3`。脚本拒绝覆盖已存在的目标目录。
+打开 <http://localhost:4311/>。新项目自带样式、运行库、字体和主题，设计系统资源位于 `_ds/kai-design-system/`，仅依赖本地 Python 3 和浏览器。Python 3 用于复制项目和提供本地 HTTP，Windows 可将 `python3` 换为已安装的 `py -3`。脚本拒绝覆盖已存在的目标目录。
 
 本地 HTTP 支持外置 JSX 的浏览器编译，因此按上述方式打开，不直接双击 `index.html`。自由画布的跨刷新保存依赖宿主桥接；普通浏览器里把它作为临时排版工具。收藏也是演示状态。
 

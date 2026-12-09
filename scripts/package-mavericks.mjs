@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { toPosixPath } from './path-utils.mjs';
+import { getRepository, toPosixPath } from './path-utils.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))
@@ -28,17 +28,20 @@ export function packageMavericks(root = fileURLToPath(new URL('..', import.meta.
   for (const name of ['vendor/react.js','vendor/react-dom.js','vendor/babel.js']) outputs.set(name, readSource(name));
   if (check && outputs.size === 0) throw new Error(`Dallas template produced no outputs from ${design}`);
   outputs.set('.design-canvas.state.json', Buffer.from('{"sections":{}}\n'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  const repository = getRepository(pkg);
+  if (!repository) throw new Error('Set package.json repository.url to package the Dallas skill');
+  const managedFolder = `_ds/${pkg.name}`;
   // Use the current system source rather than an author-machine vendored path.
   const systemFiles = ['styles.css','components/components.css','_ds_bundle.js','LICENSE','THIRD_PARTY_NOTICES.md',
     ...['tokens','fonts'].flatMap(dir => walk(path.join(root, dir)).filter(file => /\.(css|woff2|txt)$/.test(file)).map(file => path.relative(root, file)))]
     .map(toPosixPath).sort();
-  for (const name of systemFiles) outputs.set(`_ds/v4_withREA_claude/${name}`, fs.readFileSync(path.join(root, name)));
-  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  for (const name of systemFiles) outputs.set(`${managedFolder}/${name}`, fs.readFileSync(path.join(root, name)));
   const manifest = JSON.stringify({ package: pkg.name, version: pkg.version, defaultPalette: 'B',
-    repository: 'https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude',
+    repository,
     files: Object.fromEntries([...outputs.keys()].sort().map(name => [name, hash(outputs.get(name))])) }, null, 2) + '\n';
   const contract = Buffer.from(fs.readFileSync(path.join(root, 'docs/html-consumption.md'), 'utf8')
-    .replace(/\]\(\.\.\/([^\)]+)\)/g, '](' + 'https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/$1)'));
+    .replace(/\]\(\.\.\/([^\)]+)\)/g, `](${repository}/blob/main/$1)`));
   const generated = new Map([...outputs].map(([name, bytes]) => [`assets/template/${name}`, bytes]));
   generated.set('template-manifest.json', Buffer.from(manifest));
   generated.set('references/design-contract.md', contract);
@@ -52,12 +55,21 @@ export function packageMavericks(root = fileURLToPath(new URL('..', import.meta.
     }
   }
   // Remove retired generated assets while preserving authored SKILL.md/scripts.
-  if (fs.existsSync(assets)) for (const file of walk(assets)) {
-    if (!outputs.has(toPosixPath(path.relative(assets, file)))) {
-      if (check) throw new Error(`Retired portable asset remains: ${file}`);
-      fs.unlinkSync(file);
+  function pruneRetiredAssets(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const asset = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        pruneRetiredAssets(asset);
+        if (fs.readdirSync(asset).length) continue;
+      } else if (outputs.has(toPosixPath(path.relative(assets, asset)))) {
+        continue;
+      }
+      if (check) throw new Error(`Retired portable asset remains: ${asset}`);
+      if (entry.isDirectory()) fs.rmdirSync(asset);
+      else fs.unlinkSync(asset);
     }
   }
+  if (fs.existsSync(assets)) pruneRetiredAssets(assets);
   return outputs.size;
 }
 

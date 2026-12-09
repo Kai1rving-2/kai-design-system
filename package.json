@@ -1,11 +1,11 @@
 {
-  "name": "kai-design-system-v4_withrea_claude",
+  "name": "kai-design-system",
   "version": "4.3.0-rea.7",
   "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude.git"
+    "url": "https://github.com/Kai1rving-2/kai-design-system.git"
   },
   "type": "module",
   "exports": {
@@ -34,7 +34,7 @@
     "check": "node scripts/check.mjs",
     "theme:check": "node scripts/themes.mjs --check",
     "skill:check": "node scripts/package-mavericks.mjs --check",
-    "release:check": "npm run check && npm test && npm run theme:check && npm run skill:check && node scripts/export-prototype.mjs designs/mavericks-colors/_ds/v4_withREA_claude --mode static-react --check"
+    "release:check": "npm run check && npm test && npm run theme:check && npm run skill:check && node scripts/export-prototype.mjs designs/mavericks-colors/_ds/kai-design-system --mode static-react --check"
   },
   "peerDependencies": {
     "react": ">=18 <20"

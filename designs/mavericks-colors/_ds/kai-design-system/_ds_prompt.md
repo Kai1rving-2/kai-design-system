@@ -2,7 +2,7 @@
 
 # KAI consumption contract
 
-Consumption mode **static-react** from kai-design-system-v4_withrea_claude@4.3.0-rea.7.
+Consumption mode **static-react** from kai-design-system@4.3.0-rea.7.
 
 Compose the exported components from window.KaiDesignSystemV4_3b9cf5. Load local React and ReactDOM before _ds_bundle.js. Compile application JSX at authoring time and keep runtime files local and pinned. Do not add CDN dependencies by default. Use real required props, for example BarChart needs data. Production React apps use the module entry.
 
@@ -10,20 +10,26 @@ Link [styles.css](./styles.css) once to load the component styles, fonts and tok
 
 ## Guide
 
-# kai-design-system-v4_withREA_claude
+# kai-design-system
 
-KAI Design System v4.3 · REA × Claude 交互版。可供 React 产品、静态 React 原型和原生 HTML 使用的组件、样式与行为配方。
+KAI Design System 为 React 产品、静态 React 原型和原生 HTML 提供组件、样式与行为配方，并选择性吸收 REA × Claude 交互模式。
 
 ## 独行侠模板 · 换电脑使用
 
-- [在线预览 A/B/C 配色](https://kai1rving-2.github.io/kai-design-system-v4_withREA_claude/designs/mavericks-colors/)
-- [安装与跨电脑使用说明](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/docs/cross-machine-mavericks.md)
-- [可独立安装的 kai-mavericks Skill](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/skills/kai-mavericks/SKILL.md)：包含三套主题、字体、运行库与模板，默认 B 午夜蓝，不依赖本机绝对路径。
+- [在线预览 A/B/C 配色](https://kai1rving-2.github.io/kai-design-system/designs/mavericks-colors/)
+- [安装与跨电脑使用说明](https://github.com/Kai1rving-2/kai-design-system/blob/main/docs/cross-machine-mavericks.md)
+- [可独立安装的 kai-mavericks Skill](https://github.com/Kai1rving-2/kai-design-system/blob/main/skills/kai-mavericks/SKILL.md)：包含三套主题、字体、运行库与模板，默认 B 午夜蓝，不依赖本机绝对路径。
 
 在另一台电脑的 Codex 中可以说：
 
 ```text
-请用 skill-installer 安装 https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/tree/main/skills/kai-mavericks
+请用 skill-installer 安装 https://github.com/Kai1rving-2/kai-design-system/tree/main/skills/kai-mavericks
+```
+
+也可以在终端安装。
+
+```sh
+npx skills add https://github.com/Kai1rving-2/kai-design-system/tree/main/skills/kai-mavericks --skill kai-mavericks
 ```
 
 安装后调用 `$kai-mavericks`，例如「用 B 午夜蓝模板做一个项目工作台」。维护者运行 `npm run build` 更新可移植资源，`npm run skill:check` 校验资源与源码一致。
@@ -33,7 +39,7 @@ KAI Design System v4.3 · REA × Claude 交互版。可供 React 产品、静态
 - 主按钮支持完整 action 状态颜色与 focus token；Dallas 的三套主题从一份 JSON 生成 CSS/RGB，并验证必要文字和 action 对比度。
 - 新增 `FilterChip`、`SegmentedControl`、`StatusBadge`，同步公开原生 HTML 类名与异步、新鲜度反馈配方。
 - 图表支持容器内可读布局，预览从源卡片重新生成；产品复制与原型导入记录各自的消费模式与资源来源。
-- [原生 HTML 起点](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/examples/html-controls/index.html) 可直接离线打开，展示筛选、互斥选项、表单、持续错误和恢复；所有操作均为本地合成示例。
+- [原生 HTML 起点](https://github.com/Kai1rving-2/kai-design-system/blob/main/examples/html-controls/index.html) 可直接离线打开，展示筛选、互斥选项、表单、持续错误和恢复；所有操作均为本地合成示例。
 
 ### 选择消费方式
 
@@ -64,19 +70,30 @@ HTML 使用 `.kai-filter-chip[aria-pressed]`、`.kai-filter-chip-count`、`.kai-
 
 ### 升级范围
 
-主题契约、控件、HTML 配方、图表、生成与复制检查属于整个本变体，统一回收到系统；Dallas 使用主题和控件，CLIProxy 使用原生 HTML 配方。账号请求竞争、取消、接口错误和 key 操作由 CLIProxy 修复；球队色值与版式留在 Dallas。设备采集、课程题库及其他业务规则不会进入 Core。旧版 `kai-design-system-v4` 保持独立，按消费方需要迁移，不直接批量覆盖其他变体。
+主题契约、控件、HTML 配方、图表、生成与复制检查统一由设计系统维护；Dallas 使用主题和控件，CLIProxy 使用原生 HTML 配方。账号请求竞争、取消、接口错误和 key 操作由 CLIProxy 修复；球队色值与版式留在 Dallas。设备采集、课程题库及其他业务规则不会进入 Core。已归档的旧项目 `kai-design-system-v4` 保持独立，消费方可按需要迁移。
 
 ## 快速开始
 
-- GitHub Pages 根地址自动进入预览。本机可直接用浏览器打开 `index.html` 或 `preview.html`。[在线体验设计系统](https://kai1rving-2.github.io/kai-design-system-v4_withREA_claude/)
-- React 18/19 项目可运行 `npm install github:Kai1rving-2/kai-design-system-v4_withREA_claude`，然后参考下方「生产接入」的导入示例。此包未发布到 npm。
-- 本地开发与验证：安装 Node.js 后运行 `npm install`、`npm run build`、`npm run check`、`npm test`。构建生成预览与组件入口。
+- GitHub Pages 根地址自动进入预览。本机可直接用浏览器打开 `index.html` 或 `preview.html`。[在线体验设计系统](https://kai1rving-2.github.io/kai-design-system/)
+- React 18/19 项目可运行 `npm install github:Kai1rving-2/kai-design-system`，然后参考下方「生产接入」的导入示例。此包未发布到 npm。
+- 安装根 Skill 可运行 `npx skills add https://github.com/Kai1rving-2/kai-design-system --skill kai-design-system`。
+
+本地开发与验证需要 Node.js。构建会生成预览与组件入口。
+
+```sh
+git clone https://github.com/Kai1rving-2/kai-design-system.git
+cd kai-design-system
+npm install
+npm run build
+npm run check
+npm test
+```
 
 `preview.html`、`examples/html-controls/` 和 `skills/kai-mavericks/` 都可离线运行。直接打开单文件预览 `preview.html`，或打开 `examples/html-controls/index.html` 使用仓库内的 `styles.css`。单独安装 `skills/kai-mavericks/` 后，通过本地 HTTP 打开生成的 Mavericks 模板。`ui_kits/` 页面与 `components/` 下的 `*.card.html` 是编入 `preview.html` 的源卡片。其中的 JSX 卡片在作为原始 HTML 单独打开时通过 CDN 加载 React、ReactDOM 和 Babel。
 
 > 许可：本项目代码采用 MIT（见 `LICENSE`），所附字体仍采用 OFL 1.1（见 `fonts/LICENSE.txt` 与 `fonts/OFL.txt`），第三方说明见 `THIRD_PARTY_NOTICES.md`。注明来源不能代替遵守各自的许可证。
 
-这是从 `kai-design-system-v4` 独立复制的 `kai-design-system-v4_withREA_claude`。视觉骨架、排版与 KAI 文案语气沿用 v4；借鉴的是 [open-claude-ui](https://github.com/Caho1/open-claude-ui) 的交互结构，不移植它的颜色、阴影或聊天产品假设。这里的「REA」指对参考实现进行拆解、验证和再设计，不代表逐字复制源码。
+`kai-design-system` 源于已归档的 `kai-design-system-v4`，沿用其视觉骨架、排版与 KAI 文案语气，并选择性借鉴 [open-claude-ui](https://github.com/Caho1/open-claude-ui) 的交互结构。这里的「REA」指对参考实现进行拆解、验证和再设计。
 
 ### 圆角与符号 · 本版的视觉修订
 
@@ -97,11 +114,11 @@ HTML 使用 `.kai-filter-chip[aria-pressed]`、`.kai-filter-chip-count`、`.kai-
 <IconButton aria-label="刷新结果" tooltipAlign="end" icon={<Icon name="refresh" />} />
 ```
 
-预览中 [**Core · Surface 层级**](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/components/core/surface-hierarchy.card.html) 展示三种外观；[**研究流程 · 状态与层级**](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/ui_kits/research-flow/index.html) 把检索、处理中、结果、失败恢复放进同一页。示例只使用本地资料，不连接检索服务。
+预览中 [**Core · Surface 层级**](https://github.com/Kai1rving-2/kai-design-system/blob/main/components/core/surface-hierarchy.card.html) 展示三种外观；[**研究流程 · 状态与层级**](https://github.com/Kai1rving-2/kai-design-system/blob/main/ui_kits/research-flow/index.html) 把检索、处理中、结果、失败恢复放进同一页。示例只使用本地资料，不连接检索服务。
 
 ### 工作台首页 · 从组件到页面
 
-[`工作台首页`](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/ui_kits/studio-home/index.html) 的导航现在指向索引、项目、笔记和关于四个真实页内区块；主行动进入可用的本地检索区，检索支持关键词、分类、结果跳转和无结果后的清除筛选。`NavLink` 的选中态跟随页内地址并使用 `aria-current="location"`，浏览器前进/后退也会更新；窄屏导航换行、表单纵排，键盘操作保留原生链接与提交语义。这个页面仍是示例，不连接外部资料。
+[`工作台首页`](https://github.com/Kai1rving-2/kai-design-system/blob/main/ui_kits/studio-home/index.html) 的导航现在指向索引、项目、笔记和关于四个真实页内区块；主行动进入可用的本地检索区，检索支持关键词、分类、结果跳转和无结果后的清除筛选。`NavLink` 的选中态跟随页内地址并使用 `aria-current="location"`，浏览器前进/后退也会更新；窄屏导航换行、表单纵排，键盘操作保留原生链接与提交语义。这个页面仍是示例，不连接外部资料。
 
 ### 本版新增的三个可选做法
 
@@ -111,7 +128,7 @@ HTML 使用 `.kai-filter-chip[aria-pressed]`、`.kai-filter-chip-count`、`.kai-
 | 可检查的过程 | `ProcessDisclosure` 展示 idle / running / success / error，详情可由用户收起，失败时可提供重试 | 产品负责真实执行、错误事实和重试安全性；组件不内置模拟流程 |
 | 连续新增的内容 | `StreamViewport` 在读者位于底部附近时跟随新增内容；读者上滚后保持位置并显示返回最新内容的按钮 | 由产品传入 `updateKey`；适用于日志、活动流、生成内容，不强制用于所有页面 |
 
-交互预览见 [`preview.html`](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/preview.html) 中的 **REA × Claude · 交互借鉴**；源卡片为 [`components/patterns/rea-interactions.card.html`](https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/components/patterns/rea-interactions.card.html)。新模式都是 Pattern，不是 Core。它们尊重 v4 的 Quiet Base、1px 边框、graphite 行动、blue 焦点和 green 完成。
+交互预览见 [`preview.html`](https://github.com/Kai1rving-2/kai-design-system/blob/main/preview.html) 中的 **REA × Claude · 交互借鉴**；源卡片为 [`components/patterns/rea-interactions.card.html`](https://github.com/Kai1rving-2/kai-design-system/blob/main/components/patterns/rea-interactions.card.html)。新模式都是 Pattern，不是 Core。它们尊重 v4 的 Quiet Base、1px 边框、graphite 行动、blue 焦点和 green 完成。
 
 参考实现分别是 `open-claude-ui/code-examples/RichComposerWithMentions.tsx`、`useClaudeScrollPinning.ts`、`ScrollFadeContainer.tsx` 和 `McpToolDecisionCard.tsx`。本版只提取组合输入保护、滚动控制及过程状态的思路，代码和产品语义按 KAI 重写。
 
@@ -313,12 +330,14 @@ preview.html                  单文件全系统预览（构建产物）
 包入口为 `index.js`，对应 `index.d.ts`；推荐由 Vite 等现代 bundler 消费。样式入口仍为 `styles.css`。`_ds_bundle.js` 是供浏览器演示使用的全局 React bundle，不是生产模块入口。React 18/19 为 peer dependency。
 
 ```tsx
-import { Button, Input, Textarea, InlineFeedback } from 'kai-design-system-v4_withrea_claude';
-import 'kai-design-system-v4_withrea_claude/styles.css';
+import { Button, Input, Textarea, InlineFeedback } from 'kai-design-system';
+import 'kai-design-system/styles.css';
 // Button 默认 type="button"；表单提交必须显式传 type="submit"。
 <Button type="submit" pending={saving}>保存</Button>
 <Input label="名称" help="帮助" error={error} value={name} onChange={onChange} />
 ```
+
+MapLibre 或 Canvas 等需要在 JavaScript 中读取色值时，可使用 `import { colorTokens, colorChannels } from 'kai-design-system/tokens'`。
 
 原生属性、ref 与自定义 className 受类型检查。Input/Select/Textarea 的 className/style 保持 v4.2 的 **Field 外层**含义，`controlClassName` 指向原生控件。Field 合并描述 ID，只引用真实呈现的内部提示；error 暂时替代 help。
 
@@ -334,7 +353,7 @@ node scripts/vendor.mjs /path/to/product/src/styles/kai
 node scripts/vendor.mjs /path/to/product/src/styles/kai --check
 ```
 
-原型副本使用 `node scripts/export-prototype.mjs /path/to/project/_ds/kai --mode static-react`；原生 HTML 原型选择 `--mode html`。追加 `--check` 比较快照与当前源。首次接管既有原型时，用 `--adopt-from /path/to/verified-original-source` 逐文件校验原来源；不要直接覆盖来源不明或被手改的资源。该路径为原型生成消费提示与资源快照，产品模块复制仍使用 vendor。
+原型副本使用 `node scripts/export-prototype.mjs /path/to/project/_ds/kai-design-system --mode static-react`；原生 HTML 原型选择 `--mode html`。追加 `--check` 比较快照与当前源。首次接管既有原型时，用 `--adopt-from /path/to/verified-original-source` 逐文件校验原来源；不要直接覆盖来源不明或被手改的资源。该路径为原型生成消费提示与资源快照，产品模块复制仍使用 vendor。
 
 生成 `.kai-source.json` 记录版本与逐文件哈希。后续同步会拒绝覆盖消费端被手改的 vendored 文件；产品覆盖放在独立 app.css 中。修改 `tokens/colors.json` 后构建，CSS、JS 和类型会同步生成；MapLibre/Canvas 的适配由产品使用 JS token 完成。不要再手工复制 hex。
 
