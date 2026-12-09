@@ -11,7 +11,14 @@ test('compact chart coordinates use CSS width and a readable label size; gaps st
   const bar=render(React.createElement(ds.BarChart,{width:300,height:180,data:[{label:'A',value:2},{label:'B',value:3}],label:'请求用量',summary:'两次测量'}));
   assert.match(bar,/viewBox="0 0 300 180"/);assert.match(bar,/font-size:11px/);assert.match(bar,/height:180px/);assert.match(bar,/aria-label="请求用量"/);assert.match(bar,/<figcaption/);
   const line=render(React.createElement(ds.LineChart,{width:300,data:[1,null,3],area:false}));assert.ok(!/NaN|Infinity/.test(line));assert.equal((line.match(/<path /g)||[]).length,2,'missing sample splits the path');
-  const spark=render(React.createElement(ds.SparkLine,{data:[1,null,3],color:'red',label:'趋势'}));assert.equal((spark.match(/<polyline/g)||[]).length,2);assert.match(spark,/aria-label="趋势"/);
+  const spark = render(React.createElement(ds.SparkLine, { data: [1, null, 3], color: 'red', label: '趋势' }));
+  assert.doesNotMatch(spark, /<polyline/);
+  assert.match(spark, /aria-label="趋势"/);
+  const markers = [...spark.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="([^"]+)" fill="red"/g)];
+  assert.deepEqual(markers.map(marker => marker.slice(1)), [['3', '24', '2.5'], ['93', '4', '2.5']]);
+  const connected = render(React.createElement(ds.SparkLine, { data: [1, 2, null, 3, 4] }));
+  assert.equal((connected.match(/<polyline/g) || []).length, 2);
+  assert.equal((connected.match(/<circle/g) || []).length, 1);
   const invalid=render(React.createElement(ds.LineChart,{data:[NaN,null]}));assert.match(invalid,/暂无数据/);
 });
 

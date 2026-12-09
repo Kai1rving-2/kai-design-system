@@ -16,6 +16,8 @@ React 产品从模块入口导入组件及类型。静态 React 原型使用本�
 
 这些互斥操作是按钮组，不是 Tab 界面。只有实现了关联面板、键盘方向移动和焦点合同的组件才使用 tablist/tab/tabpanel。
 
+使用受控的 React `SegmentedControl` 时，调用方负责在 `options` 变化后提供与可用选项匹配的 `value`。非受控模式会在当前值缺失、移除或禁用时显示第一个可用选项。
+
 ## 异步操作与数据事实
 
 pending 时同时设置 native disabled 与 aria-busy；捕获错误并在操作附近持续展示，finally 恢复按钮。保留旧结果时明确写出“更新失败，保留上次结果”。只有确认完成的操作才显示 success；只改变按钮文字不能代替失败恢复。

@@ -28,14 +28,45 @@ write('tokens/colors.js', `// Generated from colors.json.\nexport const colorTok
 write('tokens/colors.d.ts', `export const colorTokens: Readonly<${JSON.stringify(colors,null,2)}>;\nexport const colorChannels: Readonly<Record<keyof typeof colorTokens, string>>;\n`);
 
 const ts = requireTool('typescript');
+const typeFiles = new Set(sources.map(sourcePath => path.resolve(root, sourcePath.replace(/\.jsx$/, '.d.ts'))));
+const program = ts.createProgram([...typeFiles], {
+  module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,
+});
+const checker = program.getTypeChecker();
+
+function extractProps(iface) {
+  const props = new Map();
+  const visited = new Set();
+  let nativeProps = false;
+  function visit(declaration) {
+    if (!declaration || visited.has(declaration)) return;
+    visited.add(declaration);
+    for (const member of declaration.members.filter(ts.isPropertySignature)) {
+      const name = member.name.getText().replaceAll("'", '');
+      if (!props.has(name)) props.set(name, { name, type: member.type?.getText(), optional: Boolean(member.questionToken) });
+    }
+    for (const clause of declaration.heritageClauses ?? []) {
+      for (const base of clause.types) {
+        let symbol = checker.getSymbolAtLocation(base.expression);
+        if (symbol && (symbol.flags & ts.SymbolFlags.Alias)) symbol = checker.getAliasedSymbol(symbol);
+        const localBases = symbol?.declarations?.filter(node =>
+          ts.isInterfaceDeclaration(node) && typeFiles.has(path.resolve(node.getSourceFile().fileName))) ?? [];
+        if (localBases.length) localBases.forEach(visit);
+        else nativeProps = true;
+      }
+    }
+  }
+  visit(iface);
+  return { nativeProps, props: [...props.values()] };
+}
+
 const components = sources.map(sourcePath => {
   const name = path.posix.basename(sourcePath, '.jsx');
-  const typePath = sourcePath.replace(/\.jsx$/, '.d.ts');
-  const source = ts.createSourceFile(typePath, read(typePath), ts.ScriptTarget.Latest, true);
+  const typePath = path.resolve(root, sourcePath.replace(/\.jsx$/, '.d.ts'));
+  const source = program.getSourceFile(typePath);
   const iface = source.statements.find(n => ts.isInterfaceDeclaration(n) && n.name.text === `${name}Props`);
   return { name, sourcePath, layer: /patterns\/|content\/(ReadingCard|SideCard|Blockquote|VerseDivider)|forms\/NotesArea|tasks\/TaskItem/.test(sourcePath) ? 'pattern' : 'component',
-    nativeProps: Boolean(iface?.heritageClauses?.length),
-    props: iface?.members.filter(ts.isPropertySignature).map(p => ({ name: p.name.getText(source).replaceAll("'", ''), type: p.type?.getText(source), optional: Boolean(p.questionToken) })) || [] };
+    ...extractProps(iface) };
 });
 const hashedSources = walk(path.join(root, 'components')).filter(p => /\.(?:jsx|js)$/.test(p)).map(relativeSourcePath).sort();
 const sourceHashes = Object.fromEntries(hashedSources.map(p => [p, createHash('sha256').update(read(p)).digest('hex')]));

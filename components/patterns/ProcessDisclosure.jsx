@@ -16,7 +16,7 @@ export function ProcessDisclosure({ status = 'idle', title, message, children, o
   const detailId = React.useId();
   const hasDetails = React.Children.count(children) > 0;
   const current = copy[status] ? status : 'idle';
-  return <section className="kai-process" data-status={current} aria-busy={current === 'running'}>
+  return <section className="kai-process" data-status={current}>
     <div className="kai-process-head">
       <Icon className="kai-process-mark" name={statusIcon[current]} size={18} />
       <div className="kai-process-main">
@@ -27,7 +27,9 @@ export function ProcessDisclosure({ status = 'idle', title, message, children, o
         {open ? '收起详情' : '查看详情'} <Icon name={open ? 'chevronUp' : 'chevronDown'} size={16} />
       </button> : null}
     </div>
-    {hasDetails ? <div id={detailId} className="kai-process-detail" hidden={!open}>{children}</div> : null}
-    {current === 'error' && onRetry ? <div className="kai-process-actions"><Button variant="secondary" leadingIcon={<Icon name="refresh" size={16} />} onClick={onRetry}>{retryLabel}</Button></div> : null}
+    <div aria-busy={current === 'running'}>
+      {hasDetails ? <div id={detailId} className="kai-process-detail" hidden={!open}>{children}</div> : null}
+      {current === 'error' && onRetry ? <div className="kai-process-actions"><Button variant="secondary" leadingIcon={<Icon name="refresh" size={16} />} onClick={onRetry}>{retryLabel}</Button></div> : null}
+    </div>
   </section>;
 }

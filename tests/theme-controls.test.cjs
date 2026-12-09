@@ -13,11 +13,26 @@ test('authored themes check actual text and action pairs and preserve RGB genera
   assert.throws(() => validateTheme(invalid, Object.keys(base)), /action-hover-fg\/action-hover-bg/);
   assert.throws(() => validateTheme(resolveTheme(base, { 'accent-wash': base.accent }), Object.keys(base)), /accent\/accent-wash/);
   assert.throws(() => validateTheme({ ...resolveTheme(base), 'text-3': '#aaaaaa' }, Object.keys(base)), /text-3/);
+  assert.throws(() => validateTheme(resolveTheme(base, { sunken: base.danger }), Object.keys(base)), /danger\/sunken/);
+  assert.throws(() => validateTheme(resolveTheme(base, { 'text-2': base['text-3'] }), Object.keys(base)), /text-2\/fresh-wash/);
   assert.match(themeRule('.product-theme', resolveTheme(base, { graphite: '#102030' })), /--action-bg: #102030;\n  --action-bg-rgb: 16, 32, 48;/);
   assert.throws(() => validateTheme({ ...resolveTheme(base), 'action-bg': '#fff' }, Object.keys(base)), /six-digit hex/);
-  const results = buildThemes(root, { check: true });
-  assert.equal(results.length, 3);
-  assert.ok(results.every(theme => theme.pairs.every(pair => pair.contrast >= 4.5)));
+  const dallas = buildThemes(root, { check: true });
+  assert.deepEqual(dallas.map(theme => theme.name), ['A', 'B', 'C']);
+  const defaultTheme = { name: 'Default', pairs: validateTheme(resolveTheme(base), Object.keys(base), 'Default') };
+  for (const { name, pairs } of [defaultTheme, ...dallas]) {
+    assert.ok(pairs.every(pair => pair.contrast >= 4.5), name);
+    for (const [foreground, background] of [['danger', 'sunken'], ['text-2', 'fresh-wash'], ['text-3', 'page']]) {
+      assert.ok(pairs.some(pair => pair.foreground === foreground && pair.background === background), `${name} ${foreground}/${background}`);
+    }
+  }
+});
+
+test('completed task text and focus placeholders use the validated text tokens', () => {
+  const css = fs.readFileSync(path.join(root, 'components/components.css'), 'utf8');
+  assert.match(css, /\.kai-task--done\s*\{[^}]*background:\s*var\(--fresh-wash\)/);
+  assert.match(css, /\.kai-task--done \.kai-checkbox span\s*\{[^}]*color:\s*var\(--text-2\)/);
+  assert.match(css, /\.kai-focus-input::placeholder\s*\{[^}]*color:\s*var\(--text-3\)/);
 });
 
 test('filter and segmented controls render native non-submitting actions with state and labels', async () => {

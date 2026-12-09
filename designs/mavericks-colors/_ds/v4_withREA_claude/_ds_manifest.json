@@ -435,6 +435,31 @@
           "name": "tooltipAlign",
           "type": "'center' | 'start' | 'end'",
           "optional": true
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "'primary' | 'secondary' | 'text'",
+          "optional": true
+        },
+        {
+          "name": "leadingIcon",
+          "type": "React.ReactNode",
+          "optional": true
+        },
+        {
+          "name": "trailingIcon",
+          "type": "React.ReactNode",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true
         }
       ]
     },
@@ -1117,7 +1142,7 @@
     "components/charts/BarChart.jsx": "68824283efb8f5ca240a7e22d3d27e4ec4b6ab4036e4b6fa46b79c06007cd2eb",
     "components/charts/DataTable.jsx": "8f5eadea4a4ae241c946bdac0ee61eb6c72ada9ba3d6575faa80d6063f6f96c3",
     "components/charts/LineChart.jsx": "3eab3bc554eea64c431924c55eb41ed0f969c1c10accbce2c53240bbaf9ec738",
-    "components/charts/SparkLine.jsx": "0dfbc945bb273424ef41909dce6996d613d1a32b5b9147a8c322e140e604316b",
+    "components/charts/SparkLine.jsx": "9847c79c2bddbd1168e90e9592aa125e976680ed901f297bfb3eb37b401b7d0a",
     "components/charts/chart-layout.js": "80afa4cce944e57b456d4dc40e21b25d529b402467308d368fcd92647bcd0ae8",
     "components/content/Blockquote.jsx": "b57b98e93c4a1796deee1a75a606678ecca0212c07da161a02721b41b8e75e36",
     "components/content/ReadingCard.jsx": "5aada5f9b1d263d6a84196ce73cd20bcba7e105b191e7a2c18d0c728738d4bb4",
@@ -1128,10 +1153,10 @@
     "components/core/BackLink.jsx": "a9cfd58ba5df2ad2c21a2c779507833e0504aa5082708dd6f4a23905e18dd548",
     "components/core/Button.jsx": "85d3290887e933991ff2f48541185d45b3840d843bf434ad221d484815df8f0b",
     "components/core/FilterChip.jsx": "b9ca87885fb69b966023d068f12d15ae918d2050068983aac2353c97876ffd56",
-    "components/core/Icon.jsx": "52f593314cf49cf57148098d0f9e2fed440d8b5e9f76c0a66ad8cfef5149f157",
+    "components/core/Icon.jsx": "17a6f20abc6db21bf885ac25b0ce90ae29bd5c0b27ff0b20c041a6cb260f13cb",
     "components/core/IconButton.jsx": "6445ee101e713e57505400e3c89c3d06e786cdcb7c9ee71b0a23cc2708ff3847",
     "components/core/NavLink.jsx": "a312b10fa7ff0a63e54c480184d2c2602b37642fe65f0dc53452c58f9ad85d7d",
-    "components/core/SegmentedControl.jsx": "84dab55bbe50640133038e145bd5a56f6bbc70ac39b7a8138340e613d6870029",
+    "components/core/SegmentedControl.jsx": "68e7a6886b465dabb4d7e4f949950210c3d3808f1f0801be7b75e8f9893fe45d",
     "components/core/StatusBadge.jsx": "2e47be2f543eb57e5324742b53570dfd82474784a3010706d0e5da165ef49889",
     "components/core/Surface.jsx": "c7078a63f71cf65094fcb5f62fc558e5dbd78464050c4be528fbebf638f9722f",
     "components/core/TextLink.jsx": "d44d6150a17af7389e232a7e69878851b10826e0a34252171f3f545f92266e41",
@@ -1146,10 +1171,10 @@
     "components/forms/Select.jsx": "248f9c3d67910aeba33e2ec6fc38fdb917307c5c61b9f420ce559fe739de2643",
     "components/forms/Textarea.jsx": "cf250a4d46fcd3ae97be858287d4c00c9669dc473bb7af81d47de671dcce0c8f",
     "components/patterns/AsyncState.jsx": "ae35af33001e59a427334869ce6d46f5a07442695ab6b712ff6c34ef6fbfff39",
-    "components/patterns/ConfirmAction.jsx": "ed9c42199c06e4e414d339c8f74f309f337f029ceaae92f15a3773f2068b5b20",
-    "components/patterns/FocusInput.jsx": "51a9c7908a3e58f52db19c5cba9d29a2b8024742a71e610b904527a20b532232",
-    "components/patterns/ProcessDisclosure.jsx": "c05b9962b1a49714a5ca521be9bc1b74a70bd255a8ec32be39cfa6e7da817b9c",
-    "components/patterns/StreamViewport.jsx": "cd74c8128549ac720ae2e77a211504a18f7c9f2663370b863fcd7853dd52ac32",
+    "components/patterns/ConfirmAction.jsx": "e2f19e8c840c076d62d49af951d589371aafa6e3fc3f4fdb700c6619db6e3353",
+    "components/patterns/FocusInput.jsx": "f265e6107b6b1da6d1e3c0d9eef2dd6b5d51a12c963c9e3fd1628711b0e0c5fd",
+    "components/patterns/ProcessDisclosure.jsx": "a2ab0229f458e8cdc2080d1571838aec376e823542791958ffeb2c30d688e674",
+    "components/patterns/StreamViewport.jsx": "c581c8d54bd0c39bd6f994484f8d0e5ed1d1bfaec2802293f7e9d2ef2cd1b853",
     "components/patterns/ToastHost.jsx": "637e6e4d270efa79d7ff26bd504b1dbf4e4c5c4cd824e5d0251b00a02bb13517",
     "components/tasks/ProgressLine.jsx": "cd48db258a13b5ae1f3f5682b26b7ca527519bd9903a956cb5599e69546b51eb",
     "components/tasks/TaskItem.jsx": "2f2e6c42282537a4cf77d554ce57636f2d3b6e6cd73be133c97b9bdd8c512cd8"

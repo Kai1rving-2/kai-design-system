@@ -9,11 +9,18 @@ export function SparkLine({ data, width = 96, height = 28, color = 'var(--accent
   const px = i => (data.length === 1 ? .5 : i / (data.length - 1)) * (W - 6) + 3;
   const py = v => H - 4 - (v - min) / span * (H - 8);
   const segments = [];
-  data.forEach((value,i) => { if (!finiteValue(value)) return; if (i === 0 || !finiteValue(data[i-1])) segments.push([]); segments.at(-1).push(`${px(i).toFixed(1)},${py(value).toFixed(1)}`); });
-  const last = data.findLastIndex(finiteValue);
+  data.forEach((value, i) => {
+    if (!finiteValue(value)) return;
+    if (i === 0 || !finiteValue(data[i - 1])) segments.push([]);
+    segments.at(-1).push([px(i), py(value)]);
+  });
+  const lastSegment = segments.at(-1);
+  const [lastX, lastY] = lastSegment.at(-1);
   return <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ display: 'block' }} aria-hidden={label ? undefined : true} role={label ? 'img' : undefined} aria-label={label}>
     {label ? <title>{label}</title> : null}
-    {segments.map((points,i) => <polyline key={i} points={points.join(' ')} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />)}
-    <circle cx={px(last)} cy={py(data[last])} r="2.5" fill={color} />
+    {segments.map((points, i) => points.length === 1
+      ? <circle key={i} cx={points[0][0]} cy={points[0][1]} r="2.5" fill={color} />
+      : <polyline key={i} points={points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />)}
+    {lastSegment.length > 1 ? <circle cx={lastX} cy={lastY} r="2.5" fill={color} /> : null}
   </svg>;
 }

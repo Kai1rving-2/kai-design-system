@@ -42,6 +42,22 @@ test('action icons keep a text label and icon-only actions have an accessible na
   assert.match(iconOnly, /aria-label="刷新"/);
   assert.match(iconOnly, /<svg/);
 });
+test('standalone icons forward their SVG ref and honor accessible labels and roles', () => {
+  const ref = { current: null };
+  const svg = ds.Icon.render({ name: 'check' }, ref);
+  assert.equal(svg.type, 'svg');
+  assert.equal(svg.props.ref, ref);
+
+  const props = { name: 'check', 'aria-labelledby': 'icon-title' };
+  const labelled = render(element('div', null,
+    element('span', { id: 'icon-title' }, '完成'),
+    element(ds.Icon, props)));
+  assert.match(labelled, /aria-labelledby="icon-title"/);
+  assert.match(labelled, /role="img"/);
+  assert.doesNotMatch(labelled, /aria-hidden/);
+  assert.match(render(element(ds.Icon, { ...props, role: 'presentation' })), /role="presentation"/);
+  assert.match(render(element(ds.Icon, { name: 'check', 'aria-label': '完成' })), /role="img"/);
+});
 test('surface variants expose outer, soft and plain layers without leaking a DOM prop', () => {
   const outer = render(element(ds.Surface, { variant: 'outline' }, '外框'));
   const soft = render(element(ds.Surface, { variant: 'soft' }, '说明'));
@@ -99,6 +115,15 @@ test('manifest types remain intact and all exports match current source hashes',
   const chart=manifest.components.find(c=>c.name==='BarChart');
   assert.equal(chart.props.find(p=>p.name==='data').type,'Array<{ label: string; value: number }>');
   assert.ok(!chart.props.find(p=>p.name==='value'));
+  const iconButton = manifest.components.find(c => c.name === 'IconButton');
+  const button = manifest.components.find(c => c.name === 'Button');
+  assert.equal(iconButton.nativeProps, true);
+  for (const name of ['pending', 'variant']) {
+    assert.ok(iconButton.props.some(prop => prop.name === name));
+    assert.deepEqual(iconButton.props.find(prop => prop.name === name), button.props.find(prop => prop.name === name));
+  }
+  assert.ok(iconButton.props.some(prop => prop.name === 'icon'));
+  assert.ok(iconButton.props.every(prop => prop.name !== 'onClick'));
   for(const c of manifest.components) {
     assert.ok(ds[c.name],c.name);
     assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,c.sourcePath))).digest('hex'),manifest.sourceHashes[c.sourcePath]);

@@ -33,7 +33,8 @@ export function validateTheme(colors, requiredKeys, name = 'theme') {
   const pairs = ['text-1', 'text-2', 'text-3', 'danger', 'fresh-deep', 'warm-600']
     .flatMap(fg => ['page', 'surface'].map(bg => [fg, bg]));
   pairs.push(['action-fg', 'action-bg'], ['action-hover-fg', 'action-hover-bg'], ['action-pressed-fg', 'action-pressed-bg'],
-    ['accent', 'accent-wash'], ['accent-deep', 'accent-wash'], ['fresh-deep', 'fresh-wash']);
+    ['accent', 'accent-wash'], ['accent-deep', 'accent-wash'], ['fresh-deep', 'fresh-wash'],
+    ['danger', 'sunken'], ['text-2', 'fresh-wash']);
   const results = pairs.map(([foreground, background]) => ({ foreground, background, contrast: colorContrast(colors[foreground], colors[background]) }));
   for (const result of results) {
     if (result.contrast < 4.5) throw new Error(`${name}: ${result.foreground}/${result.background} contrast ${result.contrast.toFixed(2)} is below 4.5.`);

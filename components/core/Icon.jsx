@@ -18,14 +18,14 @@ const drawings = {
   spark: <><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z" /><path d="m19 16 .6 1.4L21 18l-1.4.6L19 20l-.6-1.4L17 18l1.4-.6L19 16Z" /></>,
 };
 
-/** Decorative by default. Give a standalone icon an aria-label, or label its parent control. */
-export function Icon({ name, size = 18, strokeWidth = 1.75, className = '', ...rest }) {
+/** Decorative by default. Give a standalone icon an accessible name, or label its parent control. */
+export const Icon = React.forwardRef(function Icon({ name, size = 18, strokeWidth = 1.75, className = '', role, ...rest }, ref) {
   if (!Object.hasOwn(drawings, name)) return null;
-  const labelled = Boolean(rest['aria-label']);
-  return <svg {...rest} className={`kai-icon ${className}`.trim()} width={size} height={size}
+  const labelled = Boolean(rest['aria-label'] || rest['aria-labelledby']);
+  return <svg {...rest} ref={ref} className={`kai-icon ${className}`.trim()} width={size} height={size}
     viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}
     strokeLinecap="round" strokeLinejoin="round" focusable="false"
-    role={labelled ? 'img' : undefined} aria-hidden={labelled ? undefined : true}>
+    role={role ?? (labelled ? 'img' : undefined)} aria-hidden={labelled ? undefined : true}>
     {drawings[name]}
   </svg>;
-}
+});

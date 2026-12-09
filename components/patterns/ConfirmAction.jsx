@@ -10,10 +10,16 @@ export function ConfirmAction({ triggerLabel, confirmLabel, description, onConfi
   const inFlight = React.useRef(false);
   const trigger = React.useRef(null);
   const cancel = React.useRef(null);
+  const wasConfirming = React.useRef(false);
   const descriptionId = React.useId();
-  React.useEffect(() => { if (confirming) cancel.current?.focus(); }, [confirming]);
+  React.useEffect(() => {
+    if (confirming === wasConfirming.current) return;
+    wasConfirming.current = confirming;
+    if (confirming) cancel.current?.focus();
+    else if (!disabled) trigger.current?.focus();
+  }, [confirming, disabled]);
   async function confirm() {
-    if (inFlight.current) return;
+    if (disabled || inFlight.current) return;
     inFlight.current = true;
     setPending(true);
     setError(null);
@@ -27,8 +33,8 @@ export function ConfirmAction({ triggerLabel, confirmLabel, description, onConfi
       <p id={descriptionId} className="kai-body">{description}</p>
       {error ? <InlineFeedback tone="error">{error}</InlineFeedback> : null}
       <div className="kai-actions">
-        <Button pending={pending} onClick={confirm}>{pending ? pendingLabel : confirmLabel}</Button>
-        <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => { setConfirming(false); requestAnimationFrame(() => trigger.current?.focus()); }}>{cancelLabel}</Button>
+        <Button pending={pending} disabled={disabled} onClick={confirm}>{pending ? pendingLabel : confirmLabel}</Button>
+        <Button ref={cancel} variant="secondary" disabled={pending} onClick={() => setConfirming(false)}>{cancelLabel}</Button>
       </div>
     </div> : null}
   </div>;
