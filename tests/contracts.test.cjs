@@ -124,8 +124,16 @@ test('manifest types remain intact and all exports match current source hashes',
   }
   assert.ok(iconButton.props.some(prop => prop.name === 'icon'));
   assert.ok(iconButton.props.every(prop => prop.name !== 'onClick'));
-  for(const c of manifest.components) {
-    assert.ok(ds[c.name],c.name);
-    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,c.sourcePath))).digest('hex'),manifest.sourceHashes[c.sourcePath]);
+  for (const component of manifest.components) assert.ok(ds[component.name], component.name);
+
+  const walk = directory => fs.readdirSync(path.join(root, directory), { withFileTypes: true }).flatMap(entry => {
+    const file = path.posix.join(directory, entry.name);
+    return entry.isDirectory() ? walk(file) : entry.isFile() && /\.(?:jsx|js)$/.test(file) ? [file] : [];
+  });
+  const sourcePaths = walk('components').sort();
+  assert.deepEqual(Object.keys(manifest.sourceHashes), sourcePaths);
+  for (const source of sourcePaths) {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, source))).digest('hex');
+    assert.equal(manifest.sourceHashes[source], hash, source);
   }
 });

@@ -1,6 +1,6 @@
 import type * as React from 'react';
 export interface NavLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  href?: string;
+  href: string;
   active?: boolean;
   children: React.ReactNode;
 }

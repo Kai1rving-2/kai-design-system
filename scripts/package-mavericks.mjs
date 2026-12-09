@@ -11,14 +11,22 @@ const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).sort((a,b) => a
 /** Build a self-contained skill: no symlinks or paths outside its own directory. */
 export function packageMavericks(root = fileURLToPath(new URL('..', import.meta.url)), { check = false } = {}) {
   const design = path.join(root, 'designs/mavericks-colors');
-  if (!fs.existsSync(path.join(design, 'index.html'))) return;
+  if (!check && !fs.existsSync(path.join(design, 'index.html'))) return;
   const skill = path.join(root, 'skills/kai-mavericks');
   const assets = path.join(skill, 'assets/template');
   const outputs = new Map();
-  for (const name of ['index.html','preview.jsx','preview.css','design-canvas.jsx','themes.css','themes.json']) {
-    outputs.set(name, fs.readFileSync(path.join(design, name)));
+  function readSource(name) {
+    const source = path.join(design, name);
+    if (check && !fs.existsSync(source)) throw new Error(`Missing Dallas template source: ${source}`);
+    const bytes = fs.readFileSync(source);
+    if (check && !bytes.toString('utf8').trim()) throw new Error(`Empty Dallas template source: ${source}`);
+    return bytes;
   }
-  for (const name of ['react.js','react-dom.js','babel.js']) outputs.set(`vendor/${name}`, fs.readFileSync(path.join(design, 'vendor', name)));
+  for (const name of ['index.html','preview.jsx','preview.css','design-canvas.jsx','themes.css','themes.json']) {
+    outputs.set(name, readSource(name));
+  }
+  for (const name of ['vendor/react.js','vendor/react-dom.js','vendor/babel.js']) outputs.set(name, readSource(name));
+  if (check && outputs.size === 0) throw new Error(`Dallas template produced no outputs from ${design}`);
   outputs.set('.design-canvas.state.json', Buffer.from('{"sections":{}}\n'));
   // Use the current system source rather than an author-machine vendored path.
   const systemFiles = ['styles.css','components/components.css','_ds_bundle.js','LICENSE','THIRD_PARTY_NOTICES.md',

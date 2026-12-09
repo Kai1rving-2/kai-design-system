@@ -1,6 +1,6 @@
 import type * as React from 'react';
 export interface TextLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  href?: string;
+  href: string;
   external?: boolean;
   children: React.ReactNode;
 }

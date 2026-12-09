@@ -10,11 +10,14 @@ The root `LICENSE` licenses original KAI project code under MIT. It does **not**
 
 ## Bundled preview runtime
 
-The single-file `preview.html` embeds React 18.3.1 and ReactDOM 18.3.1; both are licensed under MIT, Copyright (c) Facebook, Inc. and its affiliates. The [upstream MIT license](https://github.com/facebook/react/blob/v18.3.1/LICENSE) is reproduced below for these embedded copies:
+- `preview.html` embeds React 18.3.1 and ReactDOM 18.3.1. The offline Mavericks template also ships both libraries in `designs/mavericks-colors/vendor/` and `skills/kai-mavericks/assets/template/vendor/`. [React MIT license](https://github.com/facebook/react/blob/v18.3.1/LICENSE)
+- The offline Mavericks template ships `@babel/standalone` 7.29.0 as `designs/mavericks-colors/vendor/babel.js` and `skills/kai-mavericks/assets/template/vendor/babel.js`. [Babel MIT license](https://github.com/babel/babel/blob/v7.29.0/LICENSE)
 
 > MIT License
 >
-> Copyright (c) Facebook, Inc. and its affiliates.
+> React and ReactDOM: Copyright (c) Facebook, Inc. and its affiliates.
+>
+> Babel: Copyright (c) 2014-present Sebastian McKenzie and other contributors.
 >
 > Permission is hereby granted, free of charge, to any person obtaining a copy
 > of this software and associated documentation files (the "Software"), to deal

@@ -8,7 +8,7 @@ import { buildThemes } from './themes.mjs';
 import { packageMavericks } from './package-mavericks.mjs';
 import { toPosixPath } from './path-utils.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const packageInfo = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const write = (p, value) => fs.writeFileSync(path.join(root, p), value);
@@ -106,10 +106,9 @@ write('_adherence.oxlintrc.json', JSON.stringify({ rules: { 'no-restricted-synta
   message: 'Button variant must be primary, secondary or text.'
 }] } },null,2)+'\n');
 
-// Rebuild authored cards, local styles and scripts from source. Keep the shell/runtime.
+// Build the offline gallery from the shell and authored cards.
 buildThemes(root);
-let preview = await rebuildGallery({ root: root.replace(/\/$/, ''), preview: read('preview.html'), cards, startingPoints, esbuild: esbuild() });
-preview = preview.replace(/<script>\s*\/\* @ds-bundle:[\s\S]*?<\/script>/, () => `<script>${bundle.replaceAll('</script', '<\\/script')}</script>`);
-write('preview.html', preview.replace(/^[ \t]+$/gm, ''));
+const preview = await rebuildGallery({ root, shell: read('scripts/preview-shell.html'), bundle, cards, startingPoints, esbuild: esbuild() });
+write('preview.html', preview);
 packageMavericks(root);
 console.log(`Built ${components.length} components, ${cards.length} cards, typed entry, tokens, manifest and preview.`);

@@ -322,7 +322,7 @@
         {
           "name": "href",
           "type": "string",
-          "optional": true
+          "optional": false
         },
         {
           "name": "onClick",
@@ -472,7 +472,7 @@
         {
           "name": "href",
           "type": "string",
-          "optional": true
+          "optional": false
         },
         {
           "name": "active",
@@ -569,7 +569,7 @@
         {
           "name": "href",
           "type": "string",
-          "optional": true
+          "optional": false
         },
         {
           "name": "external",
@@ -1172,7 +1172,7 @@
     "components/forms/Textarea.jsx": "cf250a4d46fcd3ae97be858287d4c00c9669dc473bb7af81d47de671dcce0c8f",
     "components/patterns/AsyncState.jsx": "ae35af33001e59a427334869ce6d46f5a07442695ab6b712ff6c34ef6fbfff39",
     "components/patterns/ConfirmAction.jsx": "e2f19e8c840c076d62d49af951d589371aafa6e3fc3f4fdb700c6619db6e3353",
-    "components/patterns/FocusInput.jsx": "f265e6107b6b1da6d1e3c0d9eef2dd6b5d51a12c963c9e3fd1628711b0e0c5fd",
+    "components/patterns/FocusInput.jsx": "491be57d927f9d9bd9bc8130e4851a545fb0fbe7afdbe758a4ad1e609f1b5d42",
     "components/patterns/ProcessDisclosure.jsx": "a2ab0229f458e8cdc2080d1571838aec376e823542791958ffeb2c30d688e674",
     "components/patterns/StreamViewport.jsx": "c581c8d54bd0c39bd6f994484f8d0e5ed1d1bfaec2802293f7e9d2ef2cd1b853",
     "components/patterns/ToastHost.jsx": "637e6e4d270efa79d7ff26bd504b1dbf4e4c5c4cd824e5d0251b00a02bb13517",

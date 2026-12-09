@@ -20,11 +20,11 @@ export function FocusInput({
       <p id={promptId} style={{
         fontFamily: 'var(--font-serif)', fontWeight: 'var(--weight-display)',
         fontSize: 'var(--text-body-sm)', color: 'var(--text-3)',
-        fontStyle: 'italic', marginBottom: 16, letterSpacing: '0.04em',
+        fontStyle: 'italic', marginBottom: 'var(--space-4)', letterSpacing: '0.04em',
       }}>{prompt}</p>
       <input
         className={`kai-focus-input ${className}`.trim()}
-        style={{ maxWidth: 480, display: 'block', margin: '0 auto 12px', ...style }}
+        style={{ maxWidth: 480, display: 'block', margin: '0 auto var(--space-3)', ...style }}
         aria-label={ariaLabel}
         aria-labelledby={labelIds || undefined}
         aria-describedby={descriptionIds || undefined}
@@ -45,7 +45,7 @@ export function FocusInput({
       <div id={hintId} style={{
         fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption)',
         color: 'var(--text-3)', letterSpacing: '0.1em',
-        textTransform: 'uppercase', marginTop: 16,
+        textTransform: 'uppercase', marginTop: 'var(--space-4)',
         opacity: showHint ? 1 : 0, transition: 'opacity var(--duration-slow)',
       }}>{hint}</div>
     </div>

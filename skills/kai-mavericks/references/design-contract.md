@@ -2,6 +2,8 @@
 
 React 产品从模块入口导入组件及类型。静态 React 原型使用本地 React、浏览器 bundle 和样式。原生 HTML 页面使用 styles.css、公有类名与本地脚本即可；不必加载 React 或 CDN。使用已有项目的合适路径，不能把“静态”自动解释成“必须 React”。
 
+`preview.html`、`examples/html-controls/` 和 `skills/kai-mavericks/` 都可离线运行。HTML 示例使用仓库内的样式，独立安装的 Mavericks 模板通过本地 HTTP 打开。`ui_kits/` 页面和 `components/` 下的 `*.card.html` 是编入 `preview.html` 的源卡片，其中的 JSX 卡片在作为原始 HTML 单独打开时通过 CDN 加载 React、ReactDOM 和 Babel。
+
 ## 公共接口
 
 | 职责 | 原生 HTML | 页面承担的行为 |

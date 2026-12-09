@@ -7,5 +7,5 @@ node_modules/
 !.env.example
 *.pem
 *.key
-examples/learning-html/.Rhistory
+.Rhistory
 .npm-cache/

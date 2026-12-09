@@ -56,9 +56,11 @@ HTML 使用 `.kai-filter-chip[aria-pressed]`、`.kai-filter-chip-count`、`.kai-
 
 ## 快速开始
 
-- [在线体验设计系统](https://kai1rving-2.github.io/kai-design-system-v4_withREA_claude/)：GitHub Pages 根地址自动进入预览。本机也可以直接用浏览器打开 `index.html` 或 `preview.html`。各个 `ui_kits/` 页面是静态示例；没有后端服务。
+- GitHub Pages 根地址自动进入预览。本机可直接用浏览器打开 `index.html` 或 `preview.html`。[在线体验设计系统](https://kai1rving-2.github.io/kai-design-system-v4_withREA_claude/)
 - React 18/19 项目可运行 `npm install github:Kai1rving-2/kai-design-system-v4_withREA_claude`，然后参考下方「生产接入」的导入示例。此包未发布到 npm。
 - 本地开发与验证：安装 Node.js 后运行 `npm install`、`npm run build`、`npm run check`、`npm test`。构建生成预览与组件入口。
+
+`preview.html`、`examples/html-controls/` 和 `skills/kai-mavericks/` 都可离线运行。直接打开单文件预览 `preview.html`，或打开 `examples/html-controls/index.html` 使用仓库内的 `styles.css`。单独安装 `skills/kai-mavericks/` 后，通过本地 HTTP 打开生成的 Mavericks 模板。`ui_kits/` 页面与 `components/` 下的 `*.card.html` 是编入 `preview.html` 的源卡片。其中的 JSX 卡片在作为原始 HTML 单独打开时通过 CDN 加载 React、ReactDOM 和 Babel。
 
 > 许可：本项目代码采用 MIT（见 `LICENSE`），所附字体仍采用 OFL 1.1（见 `fonts/LICENSE.txt` 与 `fonts/OFL.txt`），第三方说明见 `THIRD_PARTY_NOTICES.md`。注明来源不能代替遵守各自的许可证。
 
@@ -274,12 +276,14 @@ fonts/                        Source Serif 4 + DM Mono woff2（OFL）
 tokens/                       colors / typography / spacing / motion / base
 components/components.css     全部组件类（.kai-*）
 components/core/              Button · Icon · IconButton · Surface · TextLink · NavLink · BackLink
+                              FilterChip · SegmentedControl · StatusBadge
 components/forms/             Field · Input · Textarea · Select · Checkbox · NotesArea（可选模式）
 components/content/           Tag · VerseDivider · Blockquote · StatCard · ReadingCard · SideCard
 components/feedback/          InlineFeedback · Toast · ToastDark · EmptyState
 components/tasks/             TaskItem · ProgressLine
 components/charts/            SparkLine · LineChart · BarChart · DataTable
 components/patterns/          FocusInput · AsyncState · ConfirmAction · ToastHost
+                              ProcessDisclosure · StreamViewport
 guidelines/                   规范卡（两层结构 / 三角色 / Type Roles / 图表语言 / 实验……）
 ui_kits/studio-home/          工作台首页（品牌页示范：kai-moment 点亮）
 ui_kits/daily-planner/        今日 Planner（工具页示范：全安静）

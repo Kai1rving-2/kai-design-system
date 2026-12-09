@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Icon, Input, Select, Textarea, Field, Checkbox, Surface, IconButton, TextLink, AsyncState, ConfirmAction, ToastHost, FocusInput, ProcessDisclosure, StreamViewport, FilterChip, SegmentedControl, StatusBadge } from '../index.js';
+import { Button, Icon, Input, Select, Textarea, Field, Checkbox, Surface, IconButton, BackLink, NavLink, TextLink, AsyncState, ConfirmAction, ToastHost, FocusInput, ProcessDisclosure, StreamViewport, FilterChip, SegmentedControl, StatusBadge } from '../index.js';
 import { colorTokens } from '../tokens/colors.js';
 
 const ref = React.createRef<HTMLInputElement>();
@@ -13,6 +13,8 @@ export const consumer = <Surface style={{ color: colorTokens['text-1'] }}>
   <Textarea label="说明" help="帮助" error="错误" rows={4} />
   <Field label="原生控件"><input /></Field>
   <Checkbox label="完成" checked onChange={() => {}} />
+  <BackLink href="/" />
+  <NavLink href="/example" active>示例</NavLink>
   <TextLink href="/example" className="custom">导航</TextLink>
   <AsyncState state="error" onRetry={() => {}} />
   <ConfirmAction triggerLabel="删除" confirmLabel="删除项目" description="后果" onConfirm={async () => {}} />
@@ -34,6 +36,12 @@ export const invalidProcess = <ProcessDisclosure title="过程" status="unknown"
 export const invalidIcon = <Icon name="confetti" />;
 // @ts-expect-error surfaces only expose the three documented layers
 export const invalidSurface = <Surface variant="floating" />;
+// @ts-expect-error back links require a destination
+export const invalidBackLink = <BackLink />;
+// @ts-expect-error navigation links require a destination
+export const invalidNavLink = <NavLink>示例</NavLink>;
+// @ts-expect-error text links require a destination
+export const invalidTextLink = <TextLink>导航</TextLink>;
 
 // @ts-expect-error badge tone must describe a supported visual status
 export const invalidBadge = <StatusBadge tone="danger">错误</StatusBadge>;

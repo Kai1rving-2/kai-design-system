@@ -4,13 +4,22 @@ import { fileURLToPath } from 'node:url';
 import { resolveTheme, validateTheme, themeRule } from './theme-utils.mjs';
 
 /** Build or verify the authored Dallas themes. Does not mutate the system palette. */
-export function buildThemes(root = fileURLToPath(new URL('..', import.meta.url)), { check = false } = {}) {
+export function buildThemes(root = fileURLToPath(new URL('..', import.meta.url)), { check = false, requireDallas = false } = {}) {
   const baseColors = JSON.parse(fs.readFileSync(path.join(root, 'tokens/colors.json'), 'utf8'));
   validateTheme(resolveTheme(baseColors), Object.keys(baseColors), 'KAI default');
   const folder = path.join(root, 'designs/mavericks-colors');
   const source = path.join(folder, 'themes.json');
-  if (!fs.existsSync(source)) return [];
-  const { themes } = JSON.parse(fs.readFileSync(source, 'utf8'));
+  if (!fs.existsSync(source)) {
+    if (check || requireDallas) throw new Error(`Missing Dallas theme source: ${source}`);
+    return [];
+  }
+  const json = fs.readFileSync(source, 'utf8');
+  if (!json.trim()) throw new Error(`Empty Dallas theme source: ${source}`);
+  const { themes } = JSON.parse(json);
+  if (check || requireDallas) {
+    const missingThemes = ['A', 'B', 'C'].filter(name => !themes?.[name]);
+    if (missingThemes.length) throw new Error(`Missing required Dallas themes (${missingThemes.join(', ')}) in ${source}`);
+  }
   const results = [];
   const css = '/* Generated from themes.json by scripts/themes.mjs. Do not edit directly. */\n' + Object.entries(themes).map(([name, theme]) => {
     const colors = resolveTheme(baseColors, theme.colors);
