@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { toPosixPath } from './path-utils.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))
@@ -21,12 +22,13 @@ export function packageMavericks(root = fileURLToPath(new URL('..', import.meta.
   outputs.set('.design-canvas.state.json', Buffer.from('{"sections":{}}\n'));
   // Use the current system source rather than an author-machine vendored path.
   const systemFiles = ['styles.css','components/components.css','_ds_bundle.js','LICENSE','THIRD_PARTY_NOTICES.md',
-    ...['tokens','fonts'].flatMap(dir => walk(path.join(root, dir)).filter(file => /\.(css|woff2|txt)$/.test(file)).map(file => path.relative(root, file)))];
+    ...['tokens','fonts'].flatMap(dir => walk(path.join(root, dir)).filter(file => /\.(css|woff2|txt)$/.test(file)).map(file => path.relative(root, file)))]
+    .map(toPosixPath).sort();
   for (const name of systemFiles) outputs.set(`_ds/v4_withREA_claude/${name}`, fs.readFileSync(path.join(root, name)));
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   const manifest = JSON.stringify({ package: pkg.name, version: pkg.version, defaultPalette: 'B',
     repository: 'https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude',
-    files: Object.fromEntries([...outputs].map(([name, bytes]) => [name, hash(bytes)])) }, null, 2) + '\n';
+    files: Object.fromEntries([...outputs.keys()].sort().map(name => [name, hash(outputs.get(name))])) }, null, 2) + '\n';
   const contract = Buffer.from(fs.readFileSync(path.join(root, 'docs/html-consumption.md'), 'utf8')
     .replace(/\]\(\.\.\/([^\)]+)\)/g, '](' + 'https://github.com/Kai1rving-2/kai-design-system-v4_withREA_claude/blob/main/$1)'));
   const generated = new Map([...outputs].map(([name, bytes]) => [`assets/template/${name}`, bytes]));
@@ -43,7 +45,7 @@ export function packageMavericks(root = fileURLToPath(new URL('..', import.meta.
   }
   // Remove retired generated assets while preserving authored SKILL.md/scripts.
   if (fs.existsSync(assets)) for (const file of walk(assets)) {
-    if (!outputs.has(path.relative(assets, file).split(path.sep).join('/'))) {
+    if (!outputs.has(toPosixPath(path.relative(assets, file)))) {
       if (check) throw new Error(`Retired portable asset remains: ${file}`);
       fs.unlinkSync(file);
     }

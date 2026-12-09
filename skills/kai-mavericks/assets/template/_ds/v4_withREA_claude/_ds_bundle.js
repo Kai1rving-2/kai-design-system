@@ -39,8 +39,8 @@ var KaiDesignSystemV4_3b9cf5 = (() => {
   });
 
   // index.js
-  var v4_withREA_claude_exports = {};
-  __export(v4_withREA_claude_exports, {
+  var index_exports = {};
+  __export(index_exports, {
     AsyncState: () => AsyncState,
     BackLink: () => BackLink,
     BarChart: () => BarChart,
@@ -682,6 +682,6 @@ var KaiDesignSystemV4_3b9cf5 = (() => {
   function TaskItem({ text, done = false, readOnly = false, onToggle, onDelete }) {
     return /* @__PURE__ */ import_react39.default.createElement("div", { className: `kai-task${done ? " kai-task--done" : ""}` }, /* @__PURE__ */ import_react39.default.createElement(Checkbox, { label: text, checked: done, disabled: readOnly || !onToggle, onChange: onToggle }), !readOnly && onDelete ? /* @__PURE__ */ import_react39.default.createElement("button", { type: "button", className: "kai-task-delete", "aria-label": `\u5220\u9664\uFF1A${text}`, onClick: onDelete }, "\xD7 \u5220\u9664") : null);
   }
-  return __toCommonJS(v4_withREA_claude_exports);
+  return __toCommonJS(index_exports);
 })();
 window.KaiDesignSystemV4_3b9cf5 = KaiDesignSystemV4_3b9cf5; window.KaiDesignSystemV4_3b9cf5.__errors = [];

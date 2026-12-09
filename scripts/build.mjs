@@ -6,14 +6,16 @@ import { esbuild, requireTool } from './toolchain.mjs';
 import { rebuildGallery } from './gallery.mjs';
 import { buildThemes } from './themes.mjs';
 import { packageMavericks } from './package-mavericks.mjs';
+import { toPosixPath } from './path-utils.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const packageInfo = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const write = (p, value) => fs.writeFileSync(path.join(root, p), value);
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
-const sources = walk(path.join(root, 'components')).filter(p => p.endsWith('.jsx')).sort().map(p => path.relative(root, p));
-const exports = sources.map(p => `export { ${path.basename(p, '.jsx')} } from './${p}';`).join('\n') + '\n';
+const relativeSourcePath = p => toPosixPath(path.relative(root, p));
+const sources = walk(path.join(root, 'components')).filter(p => p.endsWith('.jsx')).map(relativeSourcePath).sort();
+const exports = sources.map(p => `export { ${path.posix.basename(p, '.jsx')} } from './${p}';`).join('\n') + '\n';
 write('index.js', exports);
 write('index.d.ts', sources.map(p => `export * from './${p}';`).join('\n') + '\n');
 
@@ -27,7 +29,7 @@ write('tokens/colors.d.ts', `export const colorTokens: Readonly<${JSON.stringify
 
 const ts = requireTool('typescript');
 const components = sources.map(sourcePath => {
-  const name = path.basename(sourcePath, '.jsx');
+  const name = path.posix.basename(sourcePath, '.jsx');
   const typePath = sourcePath.replace(/\.jsx$/, '.d.ts');
   const source = ts.createSourceFile(typePath, read(typePath), ts.ScriptTarget.Latest, true);
   const iface = source.statements.find(n => ts.isInterfaceDeclaration(n) && n.name.text === `${name}Props`);
@@ -35,7 +37,7 @@ const components = sources.map(sourcePath => {
     nativeProps: Boolean(iface?.heritageClauses?.length),
     props: iface?.members.filter(ts.isPropertySignature).map(p => ({ name: p.name.getText(source).replaceAll("'", ''), type: p.type?.getText(source), optional: Boolean(p.questionToken) })) || [] };
 });
-const hashedSources = walk(path.join(root, 'components')).filter(p => /\.(?:jsx|js)$/.test(p)).sort().map(p => path.relative(root, p));
+const hashedSources = walk(path.join(root, 'components')).filter(p => /\.(?:jsx|js)$/.test(p)).map(relativeSourcePath).sort();
 const sourceHashes = Object.fromEntries(hashedSources.map(p => [p, createHash('sha256').update(read(p)).digest('hex')]));
 const namespace = 'KaiDesignSystemV4_3b9cf5';
 // Keep authored cards/starting points discoverable by the single-file gallery builder.
@@ -46,14 +48,14 @@ const directive = (text, name) => {
 };
 const cardFiles = ['guidelines', 'components', 'ui_kits']
   .flatMap(dir => walk(path.join(root, dir)).filter(p => p.endsWith('.html')))
-  .sort().map(p => path.relative(root, p).split(path.sep).join('/'));
+  .map(relativeSourcePath).sort();
 const cards = cardFiles.flatMap(p => {
   const data = directive(read(p), 'dsCard');
   return data ? [{ path: p, ...data }] : [];
 });
 const startingPoints = cardFiles.flatMap(p => {
   const data = directive(read(p), 'startingPoint');
-  return data ? [{ kind: 'screen', name: path.basename(path.dirname(p)), path: p, previewPath: p, ...data }] : [];
+  return data ? [{ kind: 'screen', name: path.posix.basename(path.posix.dirname(p)), path: p, previewPath: p, ...data }] : [];
 });
 const meta = { format: 3, version: packageInfo.version, namespace, components, sourceHashes, inlinedExternals: [], unexposedExports: [], cards, startingPoints };
 write('_ds_manifest.json', JSON.stringify(meta,null,2)+'\n');
