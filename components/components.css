@@ -368,7 +368,7 @@
 .kai-side-title {
   font-family: var(--font-ui);
   font-size: var(--text-body-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-heading);
   line-height: var(--leading-ui);
   margin-bottom: 6px;
 }
@@ -497,7 +497,7 @@
 .kai-toast-title {
   font-family: var(--font-ui);
   font-size: var(--text-body-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-heading);
   color: var(--text-1);
   margin-bottom: 2px;
   line-height: var(--leading-ui);
@@ -546,7 +546,7 @@
 .kai-empty-title {
   font-family: var(--font-ui);
   font-size: var(--text-body);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-heading);
   color: var(--text-1);
   margin-bottom: 6px;
 }
@@ -806,8 +806,12 @@
 .kai-surface--plain { background: transparent; border: 0; border-radius: 0; padding: 0; }
 .kai-stack { display: flex; flex-direction: column; align-items: stretch; gap: var(--stack-gap, var(--space-3)); }
 .kai-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.kai-title { font-family: var(--font-ui); font-size: var(--text-title); font-weight: var(--weight-medium); line-height: var(--leading-tight); color: var(--text-1); overflow-wrap: anywhere; }
-.kai-heading { font-family: var(--font-ui); font-size: var(--text-heading); font-weight: var(--weight-medium); line-height: var(--leading-heading); color: var(--text-1); }
+.kai-title { font-family: var(--font-ui); font-size: var(--text-title); font-weight: var(--weight-heading); line-height: var(--leading-tight); color: var(--text-1); overflow-wrap: anywhere; }
+.kai-heading { font-family: var(--font-ui); font-size: var(--text-heading); font-weight: var(--weight-heading); line-height: var(--leading-heading); color: var(--text-1); }
+.kai-lead { font-family: var(--font-ui); font-size: var(--text-lead); font-weight: var(--weight-text); line-height: var(--leading-ui); color: var(--text-2); max-width: 40em; }
+.kai-lead strong, .kai-body strong { color: var(--text-1); }
+.kai-em { color: var(--accent); font-weight: var(--weight-emphasis); font-style: normal; }
+.kai-side-card--dark, .kai-toast--dark { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .kai-body { font-family: var(--font-ui); font-size: var(--text-body); font-weight: var(--weight-text); line-height: var(--leading-ui); }
 .kai-caption { font-family: var(--font-ui); font-size: var(--text-caption); line-height: var(--leading-ui); color: var(--text-3); }
 .kai-feedback { font-family: var(--font-ui); font-size: var(--text-body-sm); line-height: var(--leading-ui); color: var(--text-2); }
@@ -845,7 +849,7 @@
 .kai-process[data-status="success"] .kai-process-mark { color: var(--fresh-deep); }
 .kai-process[data-status="error"] .kai-process-mark { color: var(--danger); }
 .kai-process-main { flex: 1; min-width: 0; }
-.kai-process-title { font: var(--weight-medium) var(--text-body-sm)/var(--leading-ui) var(--font-ui); }
+.kai-process-title { font: var(--weight-heading) var(--text-body-sm)/var(--leading-ui) var(--font-ui); }
 .kai-process-message { font: var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); color: var(--text-2); margin-top: var(--space-1); }
 .kai-process[data-status="error"] .kai-process-message { color: var(--danger); }
 .kai-process-toggle, .kai-stream-jump { appearance: none; border: 1px solid var(--border-2); border-radius: var(--radius-control); background: var(--surface); color: var(--text-2); font: var(--weight-medium) var(--text-label)/var(--leading-ui) var(--font-ui); cursor: pointer; min-height: 32px; padding: var(--space-1) var(--space-2); display: inline-flex; align-items: center; gap: var(--space-1); }

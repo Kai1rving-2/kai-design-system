@@ -22,6 +22,14 @@ npx skills add https://github.com/Kai1rving-2/kai-design-system/tree/main/skills
 
 安装后调用 `$kai-mavericks`，例如「用 B 午夜蓝模板做一个项目工作台」。维护者运行 `npm run build` 更新可移植资源，`npm run skill:check` 校验资源与源码一致。
 
+## 4.4.0 · 字重与层级
+
+- 字重由两档扩展为三档：**400 读 · 500 操作 · 600 抓重点**（`--weight-strong`），并新增语义角色 token：`--weight-heading`、`--weight-emphasis`、`--weight-label`。
+- 中文 serif 标题（`--weight-display`）从 300 提至 400，避免中文回落宋体时变成宋体 Light 发虚；全局浅底移除 `-webkit-font-smoothing: antialiased`，仅深色面通过 `.kai-on-dark` 开启。
+- 新增 `Lead 17px`（`.kai-lead`）与标题内强调（`.kai-em`）；`b, strong` 默认使用 `--weight-emphasis`。
+- `--text-2` 加深至 `#50555b`（页面底对比度 7.0:1），与 `--text-3`（`#6b7077`）拉开清晰层级。
+- 新增 `tests/typography-hierarchy.test.cjs` 守护字重角色、对比度与浅底平滑设置，示例与 UI Kit 同步对齐。
+
 ## 4.3.0-rea.7 · 跨项目复用
 
 - 主按钮支持完整 action 状态颜色与 focus token；Dallas 的三套主题从一份 JSON 生成 CSS/RGB，并验证必要文字和 action 对比度。
@@ -199,13 +207,14 @@ v4 回答的问题变了。v3 在回答「我喜欢什么」——于是把喜�
 
 ## VISUAL FOUNDATIONS
 
-- **颜色（Foundation · 骨架）**：`--page #f7f7f5`、`--surface #ffffff`（**纯白被平反**：卡片与输入用白）、`--sunken #f0f1f2`、边框两级 `#e6e8ea / #d3d7db`、文字四级冷中性 `#1f2124 / #5f646b / #6b7077 / #b6b9be`（仅装饰）。文字没有色相，只有深浅。
+- **颜色（Foundation · 骨架）**：`--page #f7f7f5`、`--surface #ffffff`（**纯白被平反**：卡片与输入用白）、`--sunken #f0f1f2`、边框两级 `#e6e8ea / #d3d7db`、文字四级冷中性 `#1f2124 / #50555b / #6b7077 / #b6b9be`（仅装饰）。text-2 比 text-3 深一级（对比度≥ 1.3 倍），说明文字和元信息不再糊成一片。文字没有色相，只有深浅。
 - **颜色（Blue · 性格）**：唯一身份色 `--accent #315a75`（steel blue），一个 token 三用——白字底 7.4:1、彩字（白底 7.4:1）、选中与焦点。只负责 identity / selected / link（少量）/ focus / 品牌时刻。`--accent-deep #294b61`、`--accent-wash #e7edf1`。
 - **颜色（Graphite · 行动）**：`--graphite #24272b`（白字 15:1）承担 primary button——**KAI 没有 Primary Color**。
 - **颜色（Danger · 事实）**：`--danger #a0524a` 砖红，只留给事实性失败（删除失败、网络失败、数据可能丢失）。它可以几年不出现，但系统必须有这个能力。温度色 `--warm-600 #80651e` 仅 warm toast。
 - **颜色（Green · 呼吸）**：`--fresh #4f806b` / `--fresh-deep #3f6753` / `--fresh-wash #e3ece7`。绿色不再是品牌主色，是 freshness accent：**完成态归绿**（任务勾选、进度线）、恢复、成功、自然场景。它不表达身份，只让界面松下来——所以它珍贵。
 - **字体**：`--font-ui` 系统栈（-apple-system / SF Pro + PingFang SC）是默认语言，中文优先——先把中文 UI 做舒服，英文跟随。`--font-serif`（Source Serif 4，本地 woff2）是签名：hero、引言、编辑性内容。`--font-mono`（DM Mono）是纯数据：时间、数值、代码、ID、技术状态。**按钮是 Sans**——按钮不是机器知道的事，是人在做的事。
-- **Type Roles**（先定角色再定字号）：Display 44（serif 300，品牌页可到 64/250）· Title 28 · Heading 20 · Body 15 · Body Sm 14 · Label 13（500）· Caption 12 · Data 13（mono）。10px/11px UI 字被砍掉——那是设计稿的味道。UI 世界只有 400/500 两个字重；轻字重是 serif 签名的特权（display 300、editorial 250）。
+- **Type Roles**（先定角色再定字号）：Display 44（serif 400，品牌页可到 64/250）· Title 28（600）· Heading 20（600）· Lead 17 · Body 15 · Body Sm 14 · Label 13（500）· Caption 12 · Data 13（mono）。10px/11px UI 字被砍掉——那是设计稿的味道。字重三档：**400 读 · 500 操作 · 600 抓重点**（`--weight-strong`）。写 CSS 时优先用字重角色而不是数字：标题 `--weight-heading`、正文关键词 `--weight-emphasis`、按钮/标签/导航 `--weight-label`、正文 `--weight-text`；`tests/typography-hierarchy.test.cjs` 会拦下标题或 `strong` 回退到 500。中文 serif 回落宋体，300 会变成宋体 Light 发虚，所以 display 为 400；轻字重只留给 64px 品牌时刻（editorial 250）。浅底不开 `-webkit-font-smoothing: antialiased`（会让中文整体变细），只有深色面用 `.kai-on-dark` 开启。
+- **重点与层级**（v4.4）：一屏只有一个第一眼焦点，最多三层：标题 → 导语/关键结论 → 说明。关键词用 **字重 + 颜色双通道**（`<strong>` 默认 600；标题内强调词用 `.kai-em` = accent + 600），不要只染蓝；不要把 `b/strong` 压回 500。关键事实（答案、结果、数值）用 `--text-1` 或 accent，说明文字才用 `--text-2`；标题下第一段用 Lead 17（`.kai-lead`）而不是 14px 灰字。自检：截图转灰、眨眼 1 秒，能否说出这一屏在问什么、答案在哪？
 - **斜光 → 品牌时刻**：`.kai-moment` opt-in。编辑性页面（工作台首页）点灯，工具页（Planner）不点。判断：这一页是不是在替你说话？
 - **边框与阴影**：容器默认 1px 两级灰，禁装饰性投影。层级靠边框深浅与底色；定位/状态 halo 可作为产品的明确例外。
 - **圆角**：小框 8px、按钮 10px、主要容器 12px，图标按钮为 44px 圆形。只有完整边界的元素才套圆角；线性分隔与签名引言维持直线。

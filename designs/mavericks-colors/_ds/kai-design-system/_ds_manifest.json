@@ -1,6 +1,6 @@
 {
   "format": 3,
-  "version": "4.3.0-rea.7",
+  "version": "4.4.0",
   "namespace": "KaiDesignSystemV4_3b9cf5",
   "components": [
     {
@@ -1378,7 +1378,7 @@
     {
       "path": "guidelines/type-roles.card.html",
       "group": "Type",
-      "viewport": "700x330",
+      "viewport": "700x410",
       "name": "Type Roles",
       "subtitle": "先定角色，再定字号"
     },

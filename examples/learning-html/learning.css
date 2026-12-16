@@ -12,13 +12,13 @@
 .case-list a:hover { background: var(--page); border-color: var(--border-2); }
 .case-list a:focus-visible { outline: 2px solid var(--accent); }
 .case-list-index { font-family: var(--font-mono); font-size: var(--text-caption); }
-.case-list strong { color: var(--text-1); font-size: var(--text-body); font-weight: var(--weight-medium); }
+.case-list strong { color: var(--text-1); font-size: var(--text-body); font-weight: var(--weight-emphasis); }
 .case-list a span:last-child { font-size: var(--text-body-sm); }
 @media (max-width: 760px) { .case-list a { grid-template-columns: 1fr; gap: var(--space-1); } }
 .lesson-heading h1 {
   margin: var(--space-4) 0;
   font-size: var(--text-title);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-heading);
   line-height: var(--leading-tight);
 }
 .lesson-intro { max-width: var(--max-w-text); color: var(--text-2); line-height: 1.75; }
@@ -29,7 +29,7 @@
   background: var(--surface);
 }
 .section-heading { display: flex; align-items: baseline; gap: var(--space-4); }
-.section-heading h2 { font-size: var(--text-heading); font-weight: var(--weight-medium); }
+.section-heading h2 { font-size: var(--text-heading); font-weight: var(--weight-heading); }
 .supporting-copy { margin: var(--space-3) 0 var(--space-6); color: var(--text-2); line-height: 1.75; }
 .demo-stage {
   display: grid;

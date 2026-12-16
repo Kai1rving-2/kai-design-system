@@ -16,9 +16,10 @@
   --font-mono: 'DM Mono', ui-monospace, 'SF Mono', 'Courier New', monospace; /* @kind font */
 
   /* ── Type Roles（先定角色，再定字号）──
-     Display   44 / serif 300   编辑性大标题（品牌页）
-     Title     28 / ui 500      页面主标题
-     Heading   20 / ui 500      区块、卡片标题
+     Display   44 / serif 400   编辑性大标题（品牌页）
+     Title     28 / ui 600      页面主标题
+     Heading   20 / ui 600      区块、卡片标题
+     Lead      17 / ui 400      标题下的导语（一屏最多一段）
      Body      15 / ui 400      正文
      Body Sm   14 / ui 400      次级正文、列表
      Label     13 / ui 500      控件标签、按钮文字
@@ -28,6 +29,7 @@
   --text-label:   13px;
   --text-body-sm: 14px;
   --text-body:    15px;
+  --text-lead:    17px;
   --text-heading: 20px;
   --text-title:   28px;
   --text-display: 44px;
@@ -35,13 +37,30 @@
   /* 品牌时刻：64 / serif / 250。一年用不了几次，所以有力量。 */
   --text-editorial: 64px;
 
-  /* ── 字重 ──
-     UI 世界只有 400 和 500。大字轻字重是签名层的特权：
-     serif display 用 300，editorial 用 250。Sans 永远不细于 400。 */
+  /* ── 字重（v4.4 加粗一级）──
+     400 读、500 操作、600 抓重点。三档各有职责，不混用：
+     · 400 text   —— 正文、说明
+     · 500 medium —— 按钮、标签、控件、导航（「人在操作」）
+     · 600 strong —— 标题、关键词、关键结论（「先看这里」）
+     PingFang 的 500 与 400 差距太小，单靠 500 做标题会让页面失焦。
+     中文 serif 会回落到宋体：300 = 宋体 Light，屏幕上发虚，
+     所以 display 回到 400，强调词用 600（宋体 Bold）。
+     轻字重只剩 64px 品牌时刻（editorial 250）。Sans 永远不细于 400。 */
   --weight-text: 400; /* @kind other */
   --weight-medium: 500; /* @kind other */
-  --weight-display: 300; /* @kind other */    /* serif ≥ 28px */
+  --weight-strong: 600; /* @kind other */     /* 标题与重点 */
+  --weight-display: 400; /* @kind other */    /* serif ≥ 28px（中文回落宋体时不发虚） */
   --weight-editorial: 250; /* @kind other */  /* serif 64px 品牌时刻专用 */
+
+  /* ── 字重角色（消费方优先用这些，而不是直接挑 400/500/600）──
+     写 CSS 时先问「这是什么角色」，再选 token：
+     标题（h1–h3、卡片/区块标题）→ --weight-heading
+     正文里的关键词、答案、结论   → --weight-emphasis
+     按钮、标签、导航、eyebrow    → --weight-label
+     一切正文与说明               → --weight-text */
+  --weight-heading: var(--weight-strong); /* @kind other */
+  --weight-emphasis: var(--weight-strong); /* @kind other */
+  --weight-label: var(--weight-medium); /* @kind other */
 
   /* ── 行高 ── */
   --leading-tight: 1.2; /* @kind other */    /* display / title */

@@ -17,9 +17,15 @@ body {
   line-height: var(--leading-ui);
   color: var(--text-1);
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-
+  /* 浅底不用 antialiased：macOS 上它会关掉字形加粗补偿，
+     中文 PingFang / 宋体整体变细、发灰。深色面另行 opt-in。 */
 }
+
+/* 重点 = 字重 + 颜色双通道。只换颜色的关键词在灰度下会消失。 */
+b, strong { font-weight: var(--weight-emphasis); }
+
+/* 深色面：浅字在深底上会“发胖”，这里才开 antialiased。 */
+.kai-on-dark { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 /* ── 品牌时刻（原「斜光」）：opt-in，编辑性页面才用 ──
    同一束右上角的暖光，但不再常开。
