@@ -33,9 +33,9 @@ function ColorSpecimen({palette, notify}) {
    <div className="check-wrap"><Checkbox checked={checked} onChange={e=>setChecked(e.target.checked)} label="保留 KAI 的排版与留白"/><button className="quiet-link" onClick={()=>notify(pal.note)}>查看说明 →</button></div>
    <div className="feedback-row"><StatusBadge tone={saved?'success':'neutral'}>{saved?'已收藏':'尚未收藏'}</StatusBadge><StatusBadge tone="error">失败状态示例</StatusBadge></div>
   </section>
-  <section className="spec-section"><div className="section-heading"><h3>03 / 数字与图表</h3><span>演示数据，非球队统计</span></div><div className="data-layout"><div className="data-stat"><span>数据字形</span><strong>108.6</strong><small>DM Mono · 保留原版字体</small></div><div className="data-stat"><span>重点读数</span><strong style={{color:'var(--accent)'}}>+12.4</strong><small>品牌蓝用于数据强调</small></div></div><div className="mini-chart"><BarChart data={[{label:'01',value:36},{label:'02',value:54},{label:'03',value:43},{label:'04',value:68},{label:'05',value:58},{label:'06',value:82}]} height={180}/></div></section>
+  <section className="spec-section"><div className="section-heading"><h3>03 / 数字与图表</h3><span>演示数据，非球队统计</span></div><div className="data-layout"><div className="data-stat"><span>数据字形</span><strong>108.6</strong><small>Inter · 比例数字</small></div><div className="data-stat"><span>重点读数</span><strong style={{color:'var(--accent)'}}>+12.4</strong><small>品牌蓝用于数据强调</small></div></div><div className="mini-chart"><BarChart data={[{label:'01',value:36},{label:'02',value:54},{label:'03',value:43},{label:'04',value:68},{label:'05',value:58},{label:'06',value:82}]} height={180}/></div></section>
   <section className="signature"><div><em>Stay true.<br/>Stay blue.</em><small>深色底 / 签名字体</small></div><div><em>Dallas,<br/>in our own way.</em><small>品牌色底 / 反白文字</small></div></section>
-  <footer className="spec-end"><span>Sans 日常 · Serif 签名 · Mono 数据</span><span>KAI v4</span></footer>
+  <footer className="spec-end"><span>Inter 数字 · Newsreader 标题 · DM Mono 代码</span><span>KAI v4.5</span></footer>
  </article>;
 }
 function MavPreview(){

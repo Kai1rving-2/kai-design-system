@@ -129,7 +129,7 @@
 .kai-input--success, .kai-select--success { border-color: var(--fresh); }
 .kai-input--success:focus, .kai-select--success:focus { border-color: var(--fresh); }
 
-/* ── FocusInput：签名时刻。一天只问一次的问题，值得用衬线 ── */
+/* ── FocusInput · 保持输入文字与界面字体一致 ── */
 .kai-focus-input {
   width: 100%;
   background: transparent;
@@ -137,7 +137,7 @@
   border-bottom: 1px solid var(--border-2);
   border-radius: 0;
   padding: 10px 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   font-weight: var(--weight-display);
   font-size: var(--text-title);
   color: var(--text-1);
@@ -145,8 +145,32 @@
   outline: none;
   transition: border-color var(--duration-base) var(--ease-default);
 }
-.kai-focus-input::placeholder { color: var(--text-3); font-style: italic; }
+.kai-focus-input::placeholder { color: var(--text-3); }
 .kai-focus-input:focus { border-bottom-color: var(--accent); }
+
+/* 仅对编辑标题与连续阅读启用。控件和列表继续用 UI 行高。 */
+.kai-editorial {
+  font: var(--weight-editorial) clamp(36px, 6vw, var(--text-editorial))/var(--leading-tight) var(--font-editorial);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-1);
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+.kai-editorial em { color: var(--accent); }
+.kai-prose, .kai-notes {
+  font: var(--weight-text) var(--text-reading)/var(--leading-reading) var(--font-ui);
+  letter-spacing: var(--tracking-reading);
+  color: var(--text-1);
+  overflow-wrap: anywhere;
+}
+.kai-prose { max-width: var(--max-w-text); }
+.kai-prose > p + p { margin-block-start: var(--space-5); }
+.kai-prose :is(code, pre), .kai-code {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-normal);
+}
+.kai-number { font-family: var(--font-number); font-variant-numeric: proportional-nums; }
+.kai-tabular { font-family: var(--font-number); font-variant-numeric: tabular-nums; }
 
 /* ── NotesArea ── */
 .kai-notes {
@@ -156,12 +180,8 @@
   border-top: 1px solid var(--border-1);
   border-radius: 0;
   padding: 16px 0 0;
-  font-family: var(--font-ui);
-  font-size: var(--text-body-sm);
-  color: var(--text-2);
   outline: none;
   resize: none;
-  line-height: var(--leading-ui);
   min-height: 72px;
   transition: border-color var(--duration-base) var(--ease-default);
 }
@@ -235,7 +255,7 @@
 }
 .kai-tag--active { background: var(--accent-wash); color: var(--accent-deep); }
 
-/* ── StatCard：数字安静下来，等宽 sans ── */
+/* ── StatCard · 项目名和主要读数共用结构，主值与单位分别排版 ── */
 .kai-stat-stack {
   display: flex;
   flex-direction: column;
@@ -249,10 +269,13 @@
   background: var(--surface);
   padding: 20px 24px;
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
   align-items: center;
   justify-content: space-between;
   transition: background var(--duration-base) var(--ease-default);
 }
+.kai-stat-card > div { min-width: 0; overflow-wrap: anywhere; }
 .kai-stat-card:hover { background: var(--page); }
 .kai-stat-label {
   font-family: var(--font-ui);
@@ -262,30 +285,36 @@
 }
 .kai-stat-value {
   font-family: var(--font-ui);
-  font-size: var(--text-title);
-  font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--text-1);
   line-height: var(--leading-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-tight);
+}
+.kai-stat-value--number {
+  font-family: var(--font-number);
+  font-size: clamp(var(--text-title), 4vw, 36px);
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -0.025em;
 }
 .kai-stat-value sub {
   font-family: var(--font-ui);
-  font-size: var(--text-caption);
+  font-size: var(--text-label);
   font-weight: var(--weight-text);
   color: var(--text-3);
-  margin-left: 4px;
+  margin-left: var(--space-1);
+  letter-spacing: var(--tracking-normal);
   vertical-align: baseline;
 }
 .kai-stat-delta {
-  font-family: var(--font-ui);
+  font-family: var(--font-number);
   font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
-  color: var(--accent);
+  font-weight: var(--weight-text);
+  color: var(--text-2);
   font-variant-numeric: tabular-nums;
 }
 
-/* ── ReadingCard：编辑性内容是 serif 的合法领地 ── */
+/* ── ReadingCard · 摘要保持紧凑，长文通过 .kai-prose 单独启用 ── */
 .kai-reading-card {
   background: var(--surface);
   border: 1px solid var(--border-1);
@@ -296,29 +325,31 @@
 .kai-reading-card:hover { border-color: var(--border-2); }
 .kai-reading-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
 }
 .kai-reading-date {
-  font-family: var(--font-mono);
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-caption);
   color: var(--text-3);
 }
 .kai-reading-title {
-  font-family: var(--font-serif);
-  font-weight: var(--weight-text);
+  font-family: var(--font-ui);
+  font-weight: var(--weight-heading);
   font-size: var(--text-heading);
   line-height: var(--leading-heading);
+  overflow-wrap: anywhere;
   margin-bottom: 12px;
 }
 .kai-reading-lead {
   display: block;
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-ui);
   font-weight: var(--weight-text);
-  font-size: 17px;
-  line-height: 1.7;
+  font-size: var(--text-lead);
+  line-height: var(--leading-ui);
   color: var(--text-1);
   margin-bottom: 10px;
 }
@@ -333,6 +364,8 @@
   padding-top: 16px;
   border-top: 1px solid var(--border-1);
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   align-items: center;
   justify-content: space-between;
 }
@@ -351,7 +384,8 @@
 .kai-read-more::after { content: '→'; }
 .kai-read-more:hover { color: var(--accent-deep); }
 .kai-read-time {
-  font-family: var(--font-mono);
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-caption);
   color: var(--text-3);
 }
@@ -437,7 +471,7 @@
   max-width: 400px;
 }
 .kai-blockquote-source {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: var(--text-caption);
   color: var(--text-3);
   margin-top: 16px;
@@ -591,7 +625,7 @@
   transition: background var(--duration-fast) var(--ease-default);
 }
 .kai-task:hover { background: var(--page); }
-.kai-task--done { background: var(--fresh-wash); }
+/* 完成状态用勾选和删除线，整行沿用普通任务的底色。 */
 .kai-task-check {
   width: 18px;
   height: 18px;
@@ -654,7 +688,8 @@
   gap: 24px;
 }
 .kai-progress-text {
-  font-family: var(--font-ui);
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-label);
   color: var(--text-3);
 }
@@ -724,8 +759,7 @@
 
 /* ═══════════════════════════════════════════════════════════
    图表语言：数据线 2px 仍是唯一比边框粗的线；
-   轴与网格全部中性；数字用 mono（Data 角色）；
-   事件注释保留 serif 斜体——人的批注。
+   轴与网格全部中性；数据列、轴标与读数使用 Inter 等宽数字。
    ═══════════════════════════════════════════════════════════ */
 .kai-table { width: 100%; border-collapse: collapse; }
 .kai-table th {
@@ -746,9 +780,9 @@
 }
 .kai-table tbody tr:hover td { background: var(--page); }
 .kai-table td.kai-table-num {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--text-2);
+  font-family: var(--font-number);
+  font-size: var(--text-body-sm);
+  color: var(--text-1);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -794,7 +828,7 @@
 .kai-input, .kai-select { min-width: 0; width: 100%; line-height: var(--leading-ui); }
 .kai-select { appearance: auto; -webkit-appearance: auto; }
 .kai-textarea { resize: vertical; min-height: 80px; }
-.kai-checkbox { display: flex; flex: 1; align-items: center; gap: var(--space-3); min-height: var(--tap-target); cursor: pointer; font-size: var(--text-body-sm); }
+.kai-checkbox { min-width: 0; overflow-wrap: anywhere; display: flex; flex: 1; align-items: center; gap: var(--space-3); min-height: var(--tap-target); cursor: pointer; font-size: var(--text-body-sm); }
 .kai-checkbox input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--fresh); }
 .kai-checkbox:has(input:disabled) { cursor: default; }
 .kai-task--done .kai-checkbox span { color: var(--text-2); text-decoration: line-through; }
@@ -827,7 +861,7 @@
 .kai-empty-action { background: none; border: none; cursor: pointer; }
 .kai-footer { flex-wrap: wrap; gap: var(--space-3); }
 @media (pointer: coarse) {
-  .kai-input, .kai-select, .kai-notes { font-size: 16px; }
+  .kai-input, .kai-select { font-size: 16px; }
   .kai-toast-dismiss, .kai-toast-action, .kai-task-delete, .kai-empty-action { min-width: var(--tap-target); min-height: var(--tap-target); }
   .kai-navlink, .kai-backlink { display: inline-flex; align-items: center; min-height: var(--tap-target); }
 }
@@ -838,7 +872,7 @@
 .kai-btn.is-pending:disabled { opacity: .55; }
 /* Narrow viewports also get readable controls when a touch device has a mouse attached. */
 @media (max-width: 760px), (any-pointer: coarse) {
-  .kai-input, .kai-select, .kai-notes { font-size: 16px; }
+  .kai-input, .kai-select { font-size: 16px; }
 }
 
 /* Optional process and live-content patterns: KAI semantics, no borrowed palette. */
@@ -848,7 +882,7 @@
 .kai-process[data-status="running"] .kai-process-mark { color: var(--accent); }
 .kai-process[data-status="success"] .kai-process-mark { color: var(--fresh-deep); }
 .kai-process[data-status="error"] .kai-process-mark { color: var(--danger); }
-.kai-process-main { flex: 1; min-width: 0; }
+.kai-process-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .kai-process-title { font: var(--weight-heading) var(--text-body-sm)/var(--leading-ui) var(--font-ui); }
 .kai-process-message { font: var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); color: var(--text-2); margin-top: var(--space-1); }
 .kai-process[data-status="error"] .kai-process-message { color: var(--danger); }
@@ -860,6 +894,26 @@
 .kai-process-detail { border-top: 1px solid var(--border-1); margin-top: var(--space-3); padding-top: var(--space-3); color: var(--text-2); font: var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); }
 .kai-process-detail[hidden] { display: none; }
 .kai-process-actions { margin-top: var(--space-3); }
+/* 完成提示收成一行，仍保留标题和可以展开的详情。 */
+.kai-process[data-status="success"] { padding: 0; background: transparent; border: 0; }
+.kai-process[data-status="success"] .kai-process-head { align-items: center; }
+.kai-process[data-status="success"] .kai-process-mark { margin-top: 0; }
+.kai-process[data-status="success"] .kai-process-main { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); }
+.kai-process[data-status="success"] :is(.kai-process-title, .kai-process-message) {
+  margin: 0; font-size: var(--text-label); color: var(--text-2);
+}
+.kai-process[data-status="error"] { border-left: 3px solid var(--danger); }
+.kai-process:is([data-status="success"], [data-status="error"]) .kai-process-toggle {
+  border-color: transparent;
+  background: transparent;
+}
+.kai-process:is([data-status="success"], [data-status="error"]) .kai-process-toggle:hover { background: var(--sunken); }
+@media (max-width: 480px) {
+  .kai-reading-card { padding: var(--space-5); }
+  .kai-stat-card { padding: var(--space-4); }
+  .kai-process-head { flex-wrap: wrap; gap: var(--space-2); }
+  .kai-process-main { flex-basis: 9em; }
+}
 .kai-stream { position: relative; }
 .kai-stream-viewport { overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--border-2); border-radius: var(--radius-md); background: var(--surface); }
 .kai-stream-content { padding: var(--space-4); }
@@ -885,7 +939,7 @@
 .kai-segmented-option[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent); border-color: var(--accent); }
 .kai-filter-chip:focus-visible, .kai-segmented-option:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
 .kai-filter-chip:disabled, .kai-segmented-option:disabled { opacity: .4; cursor: default; }
-.kai-filter-chip-count { font: var(--weight-text) var(--text-caption)/var(--leading-ui) var(--font-mono); font-variant-numeric: tabular-nums; }
+.kai-filter-chip-count { font: var(--weight-text) var(--text-caption)/var(--leading-ui) var(--font-number); font-variant-numeric: tabular-nums; }
 .kai-segmented { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--border-1); border-radius: var(--radius-control); background: var(--surface); }
 .kai-segmented-option { border-color: transparent; background: transparent; }
 .kai-segmented-option[aria-pressed="true"] { border-color: transparent; }

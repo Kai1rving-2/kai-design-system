@@ -20,38 +20,21 @@
   .studio-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
   .studio-section-head h2 { font-family: var(--font-ui); font-size: var(--text-heading); font-weight: var(--weight-heading); }
   .studio-section-head span { font-size: var(--text-caption); color: var(--text-3); }
-  .studio-side-title { font-family: var(--font-ui); font-size: var(--text-label); font-weight: var(--weight-label); color: var(--text-2); margin: 0 0 2px; }
+  .studio-side-title { font-family: var(--font-ui); font-size: var(--text-body); font-weight: var(--weight-heading); color: var(--text-1); margin: 0 0 2px; }
   .hero {
     padding: 88px 0 72px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 72px;
     align-items: center;
   }
-  /* 品牌时刻：Editorial Display 64 / serif / 250。全站唯一。 */
-  .hero-title {
-    font-family: var(--font-serif);
-    font-weight: var(--weight-editorial);
-    font-size: var(--text-editorial);
-    line-height: var(--leading-tight);
-    letter-spacing: var(--tracking-tight);
-    color: var(--text-1);
-    margin: 24px 0 32px;
-  }
-  .hero-title em {
-    font-style: italic;
-    font-weight: var(--weight-editorial);
-    color: var(--accent);
-    display: block;
-  }
+  .hero-title { margin: 24px 0 32px; font-size: clamp(36px, 6vw, var(--text-editorial)); letter-spacing: var(--tracking-tight); }
+  .hero-title em { display: block; font-style: normal; color: var(--accent); }
   .hero-body {
-    font-family: var(--font-serif);
-    font-size: var(--text-body);
-    line-height: var(--leading-reading);
     color: var(--text-2);
     max-width: 300px;
     border-left: 1px solid var(--border-1);
-    padding-left: 20px;
+    padding-left: var(--space-5);
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
   .palette-row {
@@ -60,11 +43,13 @@
     border-radius: var(--radius-sm);
     overflow: hidden;
   }
-  .swatch { flex: 1; height: 40px; position: relative; transition: flex var(--duration-slow) var(--ease-default); }
-  .swatch:hover { flex: 3; }
+  .swatch { flex: 1; overflow: hidden; height: 40px; position: relative; transition: flex var(--duration-slow) var(--ease-default); }
+  .swatch:hover { flex: 3 0 100px; }
   .swatch-label {
     position: absolute;
     bottom: 6px; left: 9px;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
     font-family: var(--font-mono);
     font-size: var(--text-caption);
     opacity: 0;
@@ -74,7 +59,7 @@
   .swatch:hover .swatch-label { opacity: 1; }
   .content-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 20px;
     margin-bottom: 56px;
   }
@@ -99,7 +84,6 @@
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 44px; padding: 56px 0 48px; }
     .content-grid { grid-template-columns: 1fr; }
-    .hero-title { font-size: var(--text-title); }
     .kai-nav { align-items: flex-start; flex-wrap: wrap; gap: 14px; }
     .studio-nav-links { width: 100%; }
     .studio-demo-row { grid-template-columns: 1fr; }
@@ -147,6 +131,9 @@ function Home() {
   const flowHref = window.location.pathname.endsWith('/preview.html') ? 'ui_kits/research-flow/index.html' : '../research-flow/index.html';
 
   React.useEffect(() => {
+    // Only the standalone page owns the URL. In the gallery, hashes navigate
+    // between cards and must not scroll back to this example's overview.
+    if (sectionRefs.current.overview?.getRootNode() !== document) return;
     const syncLocation = () => {
       const id = sectionFromHash();
       setActiveSection(id);
@@ -201,19 +188,18 @@ function Home() {
 
       <section id="overview" ref={node => { sectionRefs.current.overview = node; }} className="hero studio-section" aria-labelledby="home-title">
         <div className="kai-enter-1">
-          <div className="kai-eyebrow kai-eyebrow--dash">设计系统 v4</div>
-          <h1 id="home-title" className="hero-title" tabIndex={-1}>
+          <div className="kai-eyebrow kai-eyebrow--dash">设计系统 v4.5</div>
+          <h1 id="home-title" className="hero-title kai-title" tabIndex={-1}>
             澄明之地
             <em>笃定生长</em>
           </h1>
-          <p className="hero-body">
-            安静为底，<br />
-            利落为骨。<br /><br />
-            这套系统不为装饰而存在——<br />
-            它退到背后，<br />
-            让你的思维和工作<br />
-            浮上来。
-          </p>
+          <div className="hero-body kai-prose">
+            <p>安静为底，<br />利落为骨。</p>
+            <p>这套系统不为装饰而存在——<br />
+              它退到背后，<br />
+              让你的思维和工作<br />
+              浮上来。</p>
+          </div>
           <div className="hero-actions kai-enter-3">
             <a className="kai-btn kai-btn--primary" href="#workspace" onClick={event => goTo(event, 'workspace')}>进入工作台 <ds.Icon name="arrowDown" size={16} /></a>
             <a className="kai-btn kai-btn--secondary" href="#projects" onClick={event => goTo(event, 'projects')}>浏览项目 <ds.Icon name="arrowRight" size={16} /></a>
@@ -222,9 +208,9 @@ function Home() {
 
         <div className="kai-enter-2">
           <div className="kai-stat-stack">
-            <ds.StatCard label="当前项目" value="分歧提取器" sub="v0.3" delta="进行中 ↗" />
-            <ds.StatCard label="本周专注" value="14" sub="小时" delta="+2.3h ↗" />
-            <ds.StatCard label="待处理" value="3" sub="项" delta="优先级 !" />
+            <ds.StatCard label="当前项目" value="分歧提取器" sub="v0.3" delta="进行中" />
+            <ds.StatCard label="本周专注" value={14} sub="小时" delta="较上周 +2.3h" />
+            <ds.StatCard label="待处理" value={3} sub="项" delta="待排优先级" />
           </div>
         </div>
       </section>
@@ -235,9 +221,9 @@ function Home() {
         <div className="swatch" style={{ background: '#315a75' }}><span className="swatch-label" style={{ color: '#ffffff' }}>accent</span></div>
         <div className="swatch" style={{ background: '#4f806b' }}><span className="swatch-label" style={{ color: '#ffffff' }}>fresh</span></div>
         <div className="swatch" style={{ background: '#e3ece7' }}><span className="swatch-label" style={{ color: '#3f6753' }}>fresh-wash</span></div>
-        <div className="swatch" style={{ background: '#f7f7f5' }}><span className="swatch-label" style={{ color: '#83878d' }}>page</span></div>
-        <div className="swatch" style={{ background: '#e6e8ea' }}><span className="swatch-label" style={{ color: '#5f646b' }}>border-1</span></div>
-        <div className="swatch" style={{ background: '#83878d' }}><span className="swatch-label" style={{ color: '#ffffff' }}>text-3</span></div>
+        <div className="swatch" style={{ background: '#f7f7f5' }}><span className="swatch-label" style={{ color: 'var(--text-3)' }}>page</span></div>
+        <div className="swatch" style={{ background: '#e6e8ea' }}><span className="swatch-label" style={{ color: 'var(--text-2)' }}>border-1</span></div>
+        <div className="swatch" style={{ background: 'var(--text-3)' }}><span className="swatch-label" style={{ color: '#ffffff' }}>text-3</span></div>
         <div className="swatch" style={{ background: '#1f2124' }}><span className="swatch-label" style={{ color: '#b6b9be' }}>text-1</span></div>
       </div>
 

@@ -1,1 +1,1 @@
-可选随手记模式：顶部 1px 细线、Sans 正体、透明背景。普通多行表单请用 Textarea；需完整 label/help/error 关联时使用 Field。
+随手记模式使用 `.kai-notes`，字号 16px、行高 28px、字距 0.02em。编辑框保留实际换行，阅读视图的 `.kai-prose > p + p` 提供 20px 段距。指定可访问名称，按内容调整行数。普通多行表单继续使用 Textarea。

@@ -1,0 +1,57 @@
+.weekly {
+  --side: 34%;
+  container-type: inline-size;
+  width: min(100% - 2 * var(--page-padding), 930px);
+  margin: 0 auto;
+  padding-bottom: var(--space-8);
+}
+.weekly [hidden] { display: none; }
+.mast, .mast > div, .cover, .row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.mast { min-height: 80px; border-bottom: 1px solid var(--border-2); color: var(--text-2); font-size: var(--text-body-sm); }
+.wordmark { font: var(--weight-display) 32px/1 var(--font-editorial); letter-spacing: -.04em; color: var(--text-1); padding-top: 5px; }
+.mast time { font-size: var(--text-label); }
+.cover { padding: var(--space-6) 0; }
+.cover h1 { margin-top: .14em; letter-spacing: -.035em; }
+.cover svg { display: block; width: var(--side); flex-shrink: 0; }
+.columns { display: grid; grid-template-columns: minmax(0,1fr) var(--side); gap: 7%; align-items: start; }
+article { padding-top: var(--space-2); }
+#note-title { margin-bottom: var(--space-5); }
+#note p { white-space: pre-line; }
+.kai-actions { margin-top: var(--space-8); }
+#bookmark[aria-pressed=true] { color: var(--accent-deep); background: var(--accent-wash); }
+#bookmark[aria-pressed=true] svg { fill: currentColor; }
+aside { --surface-padding: var(--space-6); }
+aside h2 { font: var(--weight-heading) var(--text-body)/var(--leading-ui) var(--font-ui); }
+aside section + section { border-top: 1px solid var(--border-1); padding-top: var(--space-5); margin-top: var(--space-6); }
+.row { flex-wrap: wrap; row-gap: var(--space-1); }
+#duration { margin-top: var(--space-2); }
+#daily-time { color: var(--text-1); font-weight: var(--weight-label); }
+.chart { position: relative; margin: var(--space-4) 0 var(--space-3); }
+.columns-of-time { display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; }
+.column { text-align: center; color: var(--text-3); font-size: var(--text-caption); }
+.column::before { content: ''; display: block; width: min(44%, 20px); height: var(--height); background: color-mix(in srgb, var(--accent) 66%, var(--surface)); margin: 0 auto 6px; border-radius: 3px 3px 0 0; }
+.column.selected { font-weight: var(--weight-emphasis); color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.column.selected::before { background: var(--accent); }
+/* A single native slider covers all seven bars, including on narrow screens. */
+#day { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; }
+#day::-webkit-slider-thumb { appearance: none; width: calc(100% / 7); height: 44px; }
+#day::-moz-range-thumb { border: 0; width: calc(100% / 7); height: 44px; }
+.chart:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row + .kai-checkbox { margin-top: var(--space-2); }
+.kai-checkbox input:checked + span { text-decoration: line-through; color: var(--text-2); }
+#sample-info { margin-top: var(--space-8); }
+@container (max-width: 810px) {
+  .columns { grid-template-columns: 100%; gap: var(--space-8); }
+  .mast { min-height: 64px; }
+  aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+  aside section + section { margin: 0; border: 0; padding: 0; }
+}
+@container (max-width: 580px) {
+  .mast, .mast time { font-size: var(--text-caption); }
+  .mast > div { gap: var(--space-2); }
+  .wordmark { font-size: 24px; }
+  .cover h1 { font-size: clamp(30px,10cqw,44px); }
+  .cover svg { width: 28%; }
+  aside { --surface-padding: var(--space-4); display: block; }
+  aside section + section { border-top: 1px solid var(--border-1); padding-top: var(--space-4); margin-top: var(--space-5); }
+}

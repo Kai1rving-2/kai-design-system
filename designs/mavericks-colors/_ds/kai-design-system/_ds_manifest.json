@@ -1,6 +1,6 @@
 {
   "format": 3,
-  "version": "4.4.0",
+  "version": "4.5.0",
   "namespace": "KaiDesignSystemV4_3b9cf5",
   "components": [
     {
@@ -274,6 +274,11 @@
           "name": "value",
           "type": "React.ReactNode",
           "optional": false
+        },
+        {
+          "name": "numeric",
+          "type": "boolean",
+          "optional": true
         },
         {
           "name": "sub",
@@ -1139,15 +1144,15 @@
     }
   ],
   "sourceHashes": {
-    "components/charts/BarChart.jsx": "68824283efb8f5ca240a7e22d3d27e4ec4b6ab4036e4b6fa46b79c06007cd2eb",
+    "components/charts/BarChart.jsx": "826d9388fa47e9f8f2e4c893edb1fb3f762b73ff1ae5eb66ef4ca5cbb4edb4dc",
     "components/charts/DataTable.jsx": "8f5eadea4a4ae241c946bdac0ee61eb6c72ada9ba3d6575faa80d6063f6f96c3",
-    "components/charts/LineChart.jsx": "3eab3bc554eea64c431924c55eb41ed0f969c1c10accbce2c53240bbaf9ec738",
+    "components/charts/LineChart.jsx": "dfdb7a52df7292b85cdc1b75be31a2a789a80ac124a53a128590351a4b0f9742",
     "components/charts/SparkLine.jsx": "9847c79c2bddbd1168e90e9592aa125e976680ed901f297bfb3eb37b401b7d0a",
-    "components/charts/chart-layout.js": "80afa4cce944e57b456d4dc40e21b25d529b402467308d368fcd92647bcd0ae8",
+    "components/charts/chart-layout.js": "2a4d0143e80a538249f0ee0446de7864a093d3df73994dc99bcc7e11d6e54575",
     "components/content/Blockquote.jsx": "b57b98e93c4a1796deee1a75a606678ecca0212c07da161a02721b41b8e75e36",
     "components/content/ReadingCard.jsx": "5aada5f9b1d263d6a84196ce73cd20bcba7e105b191e7a2c18d0c728738d4bb4",
     "components/content/SideCard.jsx": "c302fd34adb79d2c46bbf71e956e253af98ea1f8c90978501c060f0101562111",
-    "components/content/StatCard.jsx": "9f35449604c64c473c0d84f55a3c940b95e30780f7038b64c951e8f7c577530e",
+    "components/content/StatCard.jsx": "0fdfc2767b82bce9dc6b22636ef289086abe81452d3dccdb474035a80ab6dd12",
     "components/content/Tag.jsx": "b2dfa49a5765e3a1b8cb045d38ad0d27faac92a41c3f2ed93af1a24dc2aed987",
     "components/content/VerseDivider.jsx": "6a2dc68cd5392f5450ca6bdc5996cdc7ed4aad6085236c26d0742c8c4d6090da",
     "components/core/BackLink.jsx": "a9cfd58ba5df2ad2c21a2c779507833e0504aa5082708dd6f4a23905e18dd548",
@@ -1172,8 +1177,8 @@
     "components/forms/Textarea.jsx": "cf250a4d46fcd3ae97be858287d4c00c9669dc473bb7af81d47de671dcce0c8f",
     "components/patterns/AsyncState.jsx": "ae35af33001e59a427334869ce6d46f5a07442695ab6b712ff6c34ef6fbfff39",
     "components/patterns/ConfirmAction.jsx": "e2f19e8c840c076d62d49af951d589371aafa6e3fc3f4fdb700c6619db6e3353",
-    "components/patterns/FocusInput.jsx": "491be57d927f9d9bd9bc8130e4851a545fb0fbe7afdbe758a4ad1e609f1b5d42",
-    "components/patterns/ProcessDisclosure.jsx": "a2ab0229f458e8cdc2080d1571838aec376e823542791958ffeb2c30d688e674",
+    "components/patterns/FocusInput.jsx": "06b19cdc2c60f1c9e5a3419eafeb34d20bba89827456322ae06d4d8346a7b137",
+    "components/patterns/ProcessDisclosure.jsx": "552c21cdc251c22a653253f8dbccb9d87c3f7db903cc8f440a242a7a5c3a0c6e",
     "components/patterns/StreamViewport.jsx": "c581c8d54bd0c39bd6f994484f8d0e5ed1d1bfaec2802293f7e9d2ef2cd1b853",
     "components/patterns/ToastHost.jsx": "637e6e4d270efa79d7ff26bd504b1dbf4e4c5c4cd824e5d0251b00a02bb13517",
     "components/tasks/ProgressLine.jsx": "cd48db258a13b5ae1f3f5682b26b7ca527519bd9903a956cb5599e69546b51eb",
@@ -1294,9 +1299,9 @@
     {
       "path": "guidelines/charts-language.card.html",
       "group": "Charts",
-      "viewport": "700x250",
-      "name": "图表语言",
-      "subtitle": "数据线 2px · 网格中性 · mono 标数"
+      "viewport": "700x236",
+      "name": "图表文字与线条",
+      "subtitle": "Inter 等宽数字 · 优先显示末值"
     },
     {
       "path": "guidelines/colors-accent.card.html",
@@ -1343,9 +1348,9 @@
     {
       "path": "guidelines/mobile-scale.card.html",
       "group": "Mobile",
-      "viewport": "700x200",
-      "name": "字号塌缩",
-      "subtitle": "只动大字档 · 小的依然小"
+      "viewport": "700x220",
+      "name": "移动端排版",
+      "subtitle": "收紧大标题，保持阅读字号"
     },
     {
       "path": "guidelines/mobile-tap.card.html",
@@ -1357,9 +1362,9 @@
     {
       "path": "guidelines/spacing-rhythm.card.html",
       "group": "Spacing",
-      "viewport": "700x280",
-      "name": "排版节奏",
-      "subtitle": "签名层：断行与诗句感"
+      "viewport": "700x260",
+      "name": "连续阅读",
+      "subtitle": "16px 正文 · 28px 行高 · 20px 段距"
     },
     {
       "path": "guidelines/spacing-scale.card.html",
@@ -1371,30 +1376,30 @@
     {
       "path": "guidelines/type-mono-data.card.html",
       "group": "Type",
-      "viewport": "700x230",
-      "name": "Mono 纯数据",
-      "subtitle": "时间 · 数值 · 代码 · ID · 状态"
+      "viewport": "700x275",
+      "name": "数字与代码",
+      "subtitle": "Inter 比例与等宽数字 · DM Mono 技术标识"
     },
     {
       "path": "guidelines/type-roles.card.html",
       "group": "Type",
-      "viewport": "700x410",
+      "viewport": "700x388",
       "name": "Type Roles",
-      "subtitle": "先定角色，再定字号"
+      "subtitle": "400 阅读 · 500 操作 · 600 重点"
     },
     {
       "path": "guidelines/type-serif-signature.card.html",
       "group": "Type",
-      "viewport": "700x250",
-      "name": "Serif 签名",
-      "subtitle": "只在被点名的地方出声"
+      "viewport": "700x210",
+      "name": "英文编辑标题",
+      "subtitle": "Newsreader · 400 正体与斜体"
     },
     {
       "path": "guidelines/type-ui-sans.card.html",
       "group": "Type",
-      "viewport": "700x250",
-      "name": "UI Sans 默认语言",
-      "subtitle": "系统字体 · 中文优先 · 零设计感"
+      "viewport": "700x222",
+      "name": "界面文字",
+      "subtitle": "Inter · 中文优先使用设备上的苹方"
     },
     {
       "path": "ui_kits/daily-planner-mobile/index.html",
@@ -1408,7 +1413,7 @@
       "group": "UI Kits",
       "viewport": "680x980",
       "name": "今日 Planner",
-      "subtitle": "工具页 · 全安静，serif 只留一处"
+      "subtitle": "紧凑任务与舒展笔记"
     },
     {
       "path": "ui_kits/research-flow/index.html",
@@ -1423,6 +1428,13 @@
       "viewport": "900x860",
       "name": "工作台首页",
       "subtitle": "品牌页 · kai-moment 点亮"
+    },
+    {
+      "path": "ui_kits/weekly-notes/index.html",
+      "group": "UI Kits",
+      "viewport": "1060x830",
+      "name": "每周笔记",
+      "subtitle": "阅读、专注时长与待办 · 原生 HTML"
     }
   ],
   "startingPoints": [
@@ -1461,6 +1473,15 @@
       "section": "Screens",
       "subtitle": "工作台首页",
       "viewport": "900x860"
+    },
+    {
+      "kind": "screen",
+      "name": "weekly-notes",
+      "path": "ui_kits/weekly-notes/index.html",
+      "previewPath": "ui_kits/weekly-notes/index.html",
+      "section": "Screens",
+      "subtitle": "每周笔记 · 阅读与数据",
+      "viewport": "1060x830"
     }
   ]
 }

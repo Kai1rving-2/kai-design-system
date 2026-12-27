@@ -1,0 +1,75 @@
+<!-- @dsCard group="UI Kits" viewport="1060x830" name="每周笔记" subtitle="阅读、专注时长与待办 · 原生 HTML" -->
+<!-- @startingPoint section="Screens" subtitle="每周笔记 · 阅读与数据" viewport="1060x830" -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每周笔记 · KAI</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="weekly.css">
+</head>
+<body>
+<main class="weekly">
+  <header class="mast">
+    <div><span class="wordmark">KAI</span>每周笔记</div>
+    <time class="kai-tabular" datetime="2026-W20">2026 年 5 月 11–17 日</time>
+  </header>
+
+  <div class="cover">
+    <h1 lang="en" class="kai-editorial">Room to <em>think.</em></h1>
+    <svg viewBox="0 0 304 134" aria-hidden="true" fill="none" stroke-linecap="round">
+      <circle cx="191" cy="36" r="18" fill="var(--warm-500)"/>
+      <g id="pages" stroke="var(--accent)">
+        <path d="M32 106Q95 90 152 118 Q203 99 272 105"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="columns">
+    <article>
+      <h2 class="kai-heading" id="note-title">给思考留一点空白</h2>
+      <div class="kai-prose" id="note">
+        <p>这周我试着把早上的前 25 分钟留给自己。关掉通知，打开笔记本，写下今天最想弄清楚的一个问题。</p>
+        <p>周四，我在纸上画了三版首页。直到把它们并排放在一起，才发现每一版都在抢着告诉我，今天还有多少事没做。</p>
+        <p>我想先看到的是昨天读到哪一页。把那本书放回首页，剩下的入口移到下方。第二天打开时，我顺手就接着读了下去。</p>
+      </div>
+      <div class="kai-actions" id="read-actions">
+        <button type="button" class="kai-btn kai-btn--primary" id="edit" aria-controls="editor">编辑笔记</button>
+        <button type="button" class="kai-btn kai-btn--text" id="bookmark" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 4v17L12 16.5 5.5 21z"/></svg>
+          收藏
+        </button>
+      </div>
+      <form id="editor" hidden>
+        <textarea class="kai-notes" aria-labelledby="note-title" aria-describedby="sample-info" id="draft" rows="9" maxlength="2000" required></textarea>
+        <div class="kai-actions">
+          <button type="submit" class="kai-btn kai-btn--primary">保存修改</button>
+          <button type="button" class="kai-btn kai-btn--secondary" id="cancel">取消</button>
+        </div>
+      </form>
+    </article>
+
+    <aside class="kai-surface kai-surface--outline" aria-label="本周概览">
+      <section aria-labelledby="focus-heading">
+        <div class="row"><h2 id="focus-heading">本周专注</h2><span class="kai-caption kai-tabular">较上周 +2 小时 10 分钟</span></div>
+        <div id="duration" class="kai-stat-value kai-stat-value--number">14<sub>小时</sub> 20<sub>分钟</sub></div>
+        <div class="chart">
+          <div class="columns-of-time" aria-hidden="true" id="bars"></div>
+          <input id="day" aria-label="查看每日专注时长" type="range" min="0" max="6" step="1" value="3">
+        </div>
+        <output for="day" class="row kai-caption kai-tabular"><span id="date"></span><span id="daily-time"></span></output>
+      </section>
+      <section aria-labelledby="task-heading">
+        <div class="row"><h2 id="task-heading">下周待办</h2><span id="done" class="kai-caption kai-tabular" role="status"></span></div>
+        <label class="kai-checkbox"><input type="checkbox"><span>试用新的阅读入口</span></label>
+        <label class="kai-checkbox"><input type="checkbox"><span>整理首页草图</span></label>
+        <label class="kai-checkbox"><input type="checkbox" checked><span>留出两段晨读时间</span></label>
+      </section>
+    </aside>
+  </div>
+  <p class="kai-caption" id="sample-info">示例数据。拖动图表或用方向键查看每日时长。编辑、收藏和勾选只在本页生效，刷新后恢复。</p>
+</main>
+<script src="weekly.js"></script>
+</body>
+</html>

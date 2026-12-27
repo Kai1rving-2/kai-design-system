@@ -75,3 +75,53 @@ test('examples, kits and cards use heading / emphasis roles', () => {
   }
   assert.deepEqual(offenders, []);
 });
+
+test('UI, editorial and code roles resolve to the intended local font families', () => {
+  const tokens = read('tokens/typography.css');
+  assert.match(tokenValue(tokens, 'font-system'), /^'PingFang SC'/);
+  assert.match(tokenValue(tokens, 'font-ui'), /^'Inter', var\(--font-system\)/);
+  assert.match(tokenValue(tokens, 'font-number'), /^'Inter'/);
+  assert.match(tokenValue(tokens, 'font-editorial'), /^'Newsreader'/);
+  assert.match(tokenValue(tokens, 'font-serif'), /^'Source Serif 4'/);
+  assert.match(tokenValue(tokens, 'font-mono'), /^'DM Mono'/);
+  const faces = [...read('fonts/fonts.css').matchAll(/@font-face\s*\{([^}]+)}/g)].map(match => match[1]);
+  for (const [family, style] of [['Inter', 'normal'], ['Newsreader', 'normal'], ['Newsreader', 'italic']]) {
+    const face = faces.find(rule => rule.includes("'" + family + "'") && rule.includes('font-style: ' + style));
+    assert.ok(face, family + ' ' + style);
+    const file = face.match(/url\(([^)]+\.woff2)\)/)[1];
+    assert.match(file, /^[\w-]+\.woff2$/);
+    assert.equal(fs.readFileSync(path.join(root, 'fonts', file)).toString('ascii', 0, 4), 'wOF2');
+  }
+});
+
+test('reading rhythm belongs to prose and notes while short summaries stay compact', () => {
+  const tokens = read('tokens/typography.css');
+  assert.equal(tokenValue(tokens, 'text-reading'), '16px');
+  assert.equal(tokenValue(tokens, 'leading-reading'), '1.75');
+  assert.equal(tokenValue(tokens, 'tracking-reading'), '0.02em');
+  assert.equal(tokenValue(read('tokens/spacing.css'), 'space-5'), '20px');
+  const css = read('components/components.css');
+  const reading = css.match(/\.kai-prose,\s*\.kai-notes\s*\{([^}]+)}/)[1];
+  assert.match(reading, /var\(--text-reading\)\/var\(--leading-reading\)/);
+  assert.match(reading, /letter-spacing:\s*var\(--tracking-reading\)/);
+  assert.match(css, /\.kai-prose > p \+ p\s*\{[^}]*margin-block-start:\s*var\(--space-5\)/);
+  assert.match(css, /\.kai-reading-body\s*\{[^}]*var\(--text-body-sm\)[^}]*var\(--leading-ui\)/);
+  assert.doesNotMatch(read('tokens/base.css').match(/\nbody\s*\{([^}]*)\}/)[1], /--(?:text|leading|tracking)-reading/);
+  const kit = read('ui_kits/weekly-notes/index.html');
+  assert.match(kit, /class="kai-prose"[^>]*>\s*<p>[^<]+<\/p>\s*<p>/);
+  assert.match(kit, /<textarea class="kai-notes" aria-labelledby=/);
+});
+
+test('metrics have proportional figures while dates, columns and counts stay aligned', () => {
+  const css = read('components/components.css');
+  function checkRole(role, variant) {
+    const rule = css.match(new RegExp('\\.' + role + '\\s*\\{([^}]+)\\}'))[1];
+    assert.match(rule, /var\(--font-number\)/, role);
+    assert.ok(rule.includes('font-variant-numeric: ' + variant), role);
+  }
+  for (const role of ['kai-number', 'kai-stat-value--number']) checkRole(role, 'proportional-nums');
+  for (const role of ['kai-tabular', 'kai-table-num', 'kai-reading-date', 'kai-read-time', 'kai-progress-text', 'kai-filter-chip-count', 'kai-stat-delta']) {
+    checkRole(role, 'tabular-nums');
+  }
+  assert.match(css, /\.kai-code\s*\{[^}]*var\(--font-mono\)/);
+});

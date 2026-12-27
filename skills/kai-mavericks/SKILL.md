@@ -17,6 +17,6 @@ python3 scripts/create-project.py /path/to/new-project --palette B
 
 如用户项目已使用原生 HTML，直接复用样式和主题变量，不强制引入 React；若使用生产 React 项目，按项目现有构建方式消费组件。保留已有技术栈。主题根容器采用 `class="theme" data-palette="A|B|C"`；局部覆盖需一起处理 action 的文字、背景、hover、pressed、focus。
 
-保持 Sans 日常界面、Serif 少量签名、Mono 数值/代码；中性色组织层级，蓝色承担身份/选中/焦点，状态颜色表达事实。按钮默认 graphite，深色主题已提供对应浅底深字角色。使用可见键盘焦点、44px 触控区域和清晰的 label。异步动作显式实现 disabled、aria-busy、错误与恢复；请求、权限、持久化和真实数据由产品负责。
+日常界面使用 Inter 与设备中文字体，中文优先苹方。长文使用 `.kai-prose`，英文编辑标题按需使用 Newsreader。主指标用 Inter 比例数字，图表、时间与计数用 Inter 等宽数字，代码与机器 ID 保留 DM Mono。中性色组织层级，蓝色承担身份/选中/焦点，状态颜色表达事实。按钮默认 graphite，深色主题已提供对应浅底深字角色。使用可见键盘焦点、44px 触控区域和清晰的 label。异步动作显式实现 disabled、aria-busy、错误与恢复；请求、权限、持久化和真实数据由产品负责。
 
 只在需要上游维护规则时读取 `references/design-contract.md`。模板版本和文件哈希见 `template-manifest.json`。修改生成项目，不修改安装目录的模板原件。

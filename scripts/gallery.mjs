@@ -121,7 +121,18 @@ export async function rebuildGallery({ root, shell, bundle, cards, startingPoint
   const content=[...groups.entries()].map(([group,rows])=>`<div class="ds-group" id="${rows[0].groupId}" data-anchor data-anchor-key="${rows[0].groupId}"><h2 class="ds-group-label">${escape(group)}</h2>${rows.map(r=>r.markup).join('')}</div>`).join('');
   const caret='<svg class="ds-caret" viewBox="0 0 10 10" fill="none"><path d="M1.5 3.25 5 6.75l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const nav=`<nav class="ds-outline" aria-label="Design system outline"><div class="ds-outline-head"><h1>Design system</h1></div><div class="ds-outline-scroll"><div class="ds-pinned"><button class="ds-item" data-target="ds-readme"><span>Readme</span></button></div>${[...groups.entries()].map(([group,rows])=>`<div class="ds-outline-group"><button class="ds-group-btn" data-group-toggle>${caret}<span>${escape(group)}</span></button><div class="ds-group-items">${rows.map(r=>`<button class="ds-item" data-target="${r.id}"><span>${escape(r.title)}</span></button>`).join('')}</div></div>`).join('')}</div></nav>`;
-  const guide=renderGuide(fs.readFileSync(path.join(root,'readme.md'),'utf8'));
+  // The single-file preview can be downloaded separately from the source tree.
+  // Keep example links in the gallery and ship the migration prompt with it.
+  const cardLinks = new Map(dataCards.map(card => ['./' + card.sourcePath, '#' + card.id]));
+  const guide = renderGuide(fs.readFileSync(path.join(root, 'readme.md'), 'utf8'))
+    .replace(/href="(\.\/[^"]+\.html)"/g, (match, href) =>
+      cardLinks.has(href) ? 'href="' + cardLinks.get(href) + '"' : match)
+    .replace(/href="\.\/docs\/(sync-v\d+\.\d+\.md)"/g, (match, name) => {
+      const file = path.join(root, 'docs', name);
+      if (!fs.existsSync(file)) return match;
+      const payload = fs.readFileSync(file).toString('base64');
+      return 'download="' + name + '" href="data:text/markdown;charset=utf-8;base64,' + payload + '"';
+    });
   const readme=`<section class="ds-card" id="ds-readme" data-anchor data-anchor-key="ds-readme"><header class="ds-card-head"><h3 class="ds-card-title">Readme</h3></header><div class="ds-readme-body ds-prose collapsed" data-readme>${guide}</div><button class="ds-readme-toggle" data-readme-toggle type="button">Show more</button></section>`;
   const fonts = readCss(resolveAsset('fonts/fonts.css', root, 'shell'), 'shell')
     .replace(/^\/\*[\s\S]*?\*\/\s*/, '').replaceAll('@font-face {', '@font-face{').trimEnd();

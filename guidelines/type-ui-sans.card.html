@@ -1,20 +1,25 @@
-<!-- @dsCard group="Type" viewport="700x250" name="UI Sans 默认语言" subtitle="系统字体 · 中文优先 · 零设计感" -->
+<!-- @dsCard group="Type" viewport="700x222" name="界面文字" subtitle="Inter · 中文优先使用设备上的苹方" -->
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>界面文字</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { padding: 20px 24px; }
-  .lbl { font-family: var(--font-ui); font-size: var(--text-caption); color: var(--text-3); }
+  .kai-title { margin: 8px 0 12px; }
+  .actions { display: flex; gap: 20px; align-items: baseline; margin-top: 24px; border-top: 1px solid var(--border-1); padding-top: 14px; }
+  .action { font-size: var(--text-label); font-weight: var(--weight-label); color: var(--accent); }
 </style>
 </head>
 <body>
-<div style="display:flex;flex-direction:column;gap:12px;">
-  <p style="font-family:var(--font-ui);font-size:var(--text-title);font-weight:var(--weight-medium);color:var(--text-1);">页面主标题 28 / 500</p>
-  <p style="font-family:var(--font-ui);font-size:var(--text-body);color:var(--text-1);">正文 15 / 400。用户在使用产品的时候，主要看到的是 Sans。按钮、输入、导航、设置、toast、卡片——都是它。</p>
-  <p style="font-family:var(--font-ui);font-size:var(--text-label);color:var(--text-2);">按钮文字 13 / 500，句子大小写。保存这一刻，继续阅读，打开地图。</p>
+<p class="kai-caption kai-tabular">2026 年 5 月 14 日 · 星期四</p>
+<h1 class="kai-title">今天的计划</h1>
+<p class="kai-body">上午整理首页草图，下午读完昨天剩下的两章。</p>
+<div class="actions">
+  <span class="action">添加任务</span>
+  <span class="kai-caption">页面标题 28 / 600　界面正文 15 / 400　操作 13 / 500</span>
 </div>
-<p class="lbl" style="margin-top:12px;">-apple-system / SF Pro + PingFang SC。中文优先：先把中文 UI 做舒服，英文跟随。一个漂亮的哲学隐喻不一定是一个好的排版系统——所以 Sans 是默认语言。</p>
 </body>
 </html>

@@ -2,6 +2,32 @@
 
 KAI Design System 为 React 产品、静态 React 原型和原生 HTML 提供组件、样式与行为配方，并选择性吸收 REA × Claude 交互模式。
 
+## 4.5.0 · 阅读与数字
+
+[每周笔记示例](./ui_kits/weekly-notes/index.html) 把长文、专注时长、图表与待办放在同一页。已有项目可以使用[跨项目同步提示词](./docs/sync-v4.5.md)。
+
+字重保持三档，**400 阅读、500 操作、600 抓重点**。一屏先看重点，再看内容，最后看辅助信息。
+
+| 用途 | 入口 | 排版 |
+| --- | --- | --- |
+| 页面与区块标题 | `.kai-title`、`.kai-heading` | 28 / 600 与 20 / 600，手机页面标题收至 24 |
+| 长文与笔记 | `.kai-prose`、`NotesArea` 或 `.kai-notes` | 16px、行高 28px、字距 0.02em。正文的相邻直接子段落间距 20px，编辑框保留真实换行 |
+| 短摘要、列表和操作 | `ReadingCard`、`TaskItem`、`Button` | 保持原有紧凑密度。已完成的任务用勾选与删除线区分 |
+| 主要指标 | `StatCard`、`.kai-number` | Inter 比例数字，单位和变化量降低一级。`.kai-number` 只设置字体与数字宽度 |
+| 表格、图表、时间和计数 | `.kai-tabular`、`DataTable` 右对齐列 | Inter 等宽数字，避免数值变化时左右跳动 |
+| 代码与机器标识 | `.kai-code`、`--font-mono` | DM Mono，适合逐字符核对 |
+| 英文编辑标题 | `.kai-editorial` | Newsreader 400，`em` 使用真实斜体。中文标题沿用界面字体 |
+
+`StatCard` 自动识别数字与普通十进制字符串。金额、百分比等带格式的主值传 `numeric`。纯数字项目名可用 `numeric={false}` 保留文字层级。
+
+```jsx
+<StatCard label="本周专注" value={14} sub="小时" delta="较上周 +2.3h" />
+<StatCard label="收入" value="12,345.67" sub="元" numeric />
+<StatCard label="当前项目" value="分歧提取器" delta="进行中" />
+```
+
+`styles.css` 一次引入本地拉丁字体和样式。中文优先使用设备上的 PingFang SC，仓库不分发苹方。请在装有苹方的设备上核对中文实字形。升级时同步 `fonts/`、`tokens/`、组件与样式入口，并检查产品自己的字体覆盖。
+
 ## 独行侠模板 · 换电脑使用
 
 - [在线预览 A/B/C 配色](https://kai1rving-2.github.io/kai-design-system/designs/mavericks-colors/)
@@ -151,7 +177,7 @@ v4 回答的问题变了。v3 在回答「我喜欢什么」——于是把喜�
 
 ### Quiet Base · 90% 的界面
 
-尽可能没有性格。背景、文字、按钮、输入框、列表、导航、表格、表单——极其稳定、清楚、自然。Sans（系统字体）、中性色、1px 边框、4px 间距。这一层唯一的任务是**消失**。
+尽可能没有性格。背景、文字、按钮、输入框、列表、导航、表格、表单——极其稳定、清楚、自然。Sans（Inter 与设备中文字体）、中性色、1px 边框、4px 间距。这一层唯一的任务是**消失**。
 
 ### Signature · 10% 的时刻
 
@@ -199,7 +225,7 @@ v4 回答的问题变了。v3 在回答「我喜欢什么」——于是把喜�
 
 - 空状态是陪伴：「这里还什么都没有 / 还没关系，每件事都有它开始的时候。」
 - 完成不说「成功！」，说「已经保存了，不用担心。」
-- 错误先陈述事实和恢复动作；加载用 Sans 一行「正在读取……」，技术标识/数值才用 mono。
+- 错误先陈述事实和恢复动作。加载提示用界面正体，技术 ID 用 DM Mono，日期与进度读数用 Inter。
 - **事实性失败例外（v4.2）——Truth → Recovery → Tone**：删除失败、网络失败、数据可能丢失时，先说发生了什么（「没有删掉」），再说用户怎么办（「内容还在，可以再试一次」），最后才是 KAI 的语气。温和不能代替事实；`--danger` 砖红为这类时刻保留。
 - 标签用具体动词：「检索」「继续阅读」「开始第一个项目」。
 - v4 语气纪律：**Sans 正体承载告知，斜体只留给 serif 签名**——toast、表单提示不再用斜体抒情。
@@ -212,8 +238,8 @@ v4 回答的问题变了。v3 在回答「我喜欢什么」——于是把喜�
 - **颜色（Graphite · 行动）**：`--graphite #24272b`（白字 15:1）承担 primary button——**KAI 没有 Primary Color**。
 - **颜色（Danger · 事实）**：`--danger #a0524a` 砖红，只留给事实性失败（删除失败、网络失败、数据可能丢失）。它可以几年不出现，但系统必须有这个能力。温度色 `--warm-600 #80651e` 仅 warm toast。
 - **颜色（Green · 呼吸）**：`--fresh #4f806b` / `--fresh-deep #3f6753` / `--fresh-wash #e3ece7`。绿色不再是品牌主色，是 freshness accent：**完成态归绿**（任务勾选、进度线）、恢复、成功、自然场景。它不表达身份，只让界面松下来——所以它珍贵。
-- **字体**：`--font-ui` 系统栈（-apple-system / SF Pro + PingFang SC）是默认语言，中文优先——先把中文 UI 做舒服，英文跟随。`--font-serif`（Source Serif 4，本地 woff2）是签名：hero、引言、编辑性内容。`--font-mono`（DM Mono）是纯数据：时间、数值、代码、ID、技术状态。**按钮是 Sans**——按钮不是机器知道的事，是人在做的事。
-- **Type Roles**（先定角色再定字号）：Display 44（serif 400，品牌页可到 64/250）· Title 28（600）· Heading 20（600）· Lead 17 · Body 15 · Body Sm 14 · Label 13（500）· Caption 12 · Data 13（mono）。10px/11px UI 字被砍掉——那是设计稿的味道。字重三档：**400 读 · 500 操作 · 600 抓重点**（`--weight-strong`）。写 CSS 时优先用字重角色而不是数字：标题 `--weight-heading`、正文关键词 `--weight-emphasis`、按钮/标签/导航 `--weight-label`、正文 `--weight-text`；`tests/typography-hierarchy.test.cjs` 会拦下标题或 `strong` 回退到 500。中文 serif 回落宋体，300 会变成宋体 Light 发虚，所以 display 为 400；轻字重只留给 64px 品牌时刻（editorial 250）。浅底不开 `-webkit-font-smoothing: antialiased`（会让中文整体变细），只有深色面用 `.kai-on-dark` 开启。
+- **字体**　日常界面用 `--font-ui`（Inter 与设备中文字体），数字用 `--font-number`（Inter）。英文编辑标题用 `--font-editorial`（Newsreader）。原有引言和诗句保留 `--font-serif`（Source Serif 4 与系统衬线字体）。`--font-mono`（DM Mono）仅用于代码和机器标识。
+- **Type Roles**　页面标题 28 / 600，区块标题 20 / 600，导语 17，长文 16，界面正文 15，短摘要 14，操作 13 / 500，辅助信息 12。英文编辑标题按场景使用 36–64px、400。优先使用 `--weight-heading`、`--weight-emphasis`、`--weight-label`、`--weight-text`。浅底保持系统默认渲染，深色面可用 `.kai-on-dark`。
 - **重点与层级**（v4.4）：一屏只有一个第一眼焦点，最多三层：标题 → 导语/关键结论 → 说明。关键词用 **字重 + 颜色双通道**（`<strong>` 默认 600；标题内强调词用 `.kai-em` = accent + 600），不要只染蓝；不要把 `b/strong` 压回 500。关键事实（答案、结果、数值）用 `--text-1` 或 accent，说明文字才用 `--text-2`；标题下第一段用 Lead 17（`.kai-lead`）而不是 14px 灰字。自检：截图转灰、眨眼 1 秒，能否说出这一屏在问什么、答案在哪？
 - **斜光 → 品牌时刻**：`.kai-moment` opt-in。编辑性页面（工作台首页）点灯，工具页（Planner）不点。判断：这一页是不是在替你说话？
 - **边框与阴影**：容器默认 1px 两级灰，禁装饰性投影。层级靠边框深浅与底色；定位/状态 halo 可作为产品的明确例外。
@@ -259,16 +285,18 @@ Links：`TextLink`（行内，blue + 中字重；hover 浅底；内链 → / 外
 
 | 元素 | 标准 |
 |---|---|
-| 数据线 / 柱 | 2px accent——数据线默认规格，不限制焦点环和状态标记 |
+| 趋势线与柱子 | 趋势线 2px，柱子平涂，默认用 `--accent` |
 | 网格 | 1px `--border-1`，只有水平线 |
 | 系列 | 至多三系列；超过就拆图 |
-| 标注 | 数值 mono 直接标注（Data 归 mono），不用图例 |
-| 注释 | 事件 = 1px 竖线 + serif 斜体（人的批注） |
+| 标注 | 用 Inter 等宽数字。末值与刻度右对齐，空间不足时优先显示末值。窄屏柱状图降低标注密度，保留所有有效柱子 |
+| 注释 | 事件用 1px 竖线和界面正体文字，时间标签留在底部 |
 | 填充 | 无阴影、无渐变；折线下方允许 accent-wash 平涂 |
 
 组件：`SparkLine / LineChart / BarChart / DataTable`。
 
 ## v4 Changelog（subtractive redesign）
+
+以下保留早期版本的设计记录。当前字体和数字规则见页首 4.5.0。
 
 1. **两层结构入宪**：Quiet Base 90% / Signature 10%；设计问题从「怎么更 KAI」变成「这里需要 KAI 出声吗」。
 2. **颜色减法**：teal 十档 → 单一 accent 三 token（accent/deep/wash）；stone 十二档 → 四级中性文字 + 两级边框；**删除「不用纯白」教条**，Surface 用白。
@@ -298,7 +326,7 @@ Links：`TextLink`（行内，blue + 中字重；hover 浅底；内链 → / 外
 
 ```
 styles.css                    全局入口（唯一需要链接的文件）
-fonts/                        Source Serif 4 + DM Mono woff2（OFL）
+fonts/                        Inter、Newsreader、Source Serif 4、DM Mono 本地 WOFF2（OFL）
 tokens/                       colors / typography / spacing / motion / base
 components/components.css     全部组件类（.kai-*）
 components/core/              Button · Icon · IconButton · Surface · TextLink · NavLink · BackLink
@@ -311,6 +339,7 @@ components/charts/            SparkLine · LineChart · BarChart · DataTable
 components/patterns/          FocusInput · AsyncState · ConfirmAction · ToastHost
                               ProcessDisclosure · StreamViewport
 guidelines/                   规范卡（两层结构 / 三角色 / Type Roles / 图表语言 / 实验……）
+ui_kits/weekly-notes/         每周笔记（长文、图表与任务组合）
 ui_kits/studio-home/          工作台首页（品牌页示范：kai-moment 点亮）
 ui_kits/daily-planner/        今日 Planner（工具页示范：全安静）
 ui_kits/daily-planner-mobile/ Planner 移动版（390 触控）
@@ -320,7 +349,7 @@ preview.html                  单文件全系统预览（构建产物）
 
 ## v4.3 · 消费与行为契约
 
-90/10 是品牌强调原则，不是像素配额。用户内容可以采用阅读排版，不等同于品牌装饰。mono 用于数值、时间、代码、ID；错误原因、说明和操作文案使用 Sans。必要的小字号文本在 page/surface 上的目标对比度至少 4.5:1；text-4 仍只作装饰。
+90/10 是品牌强调原则。长文可独立启用阅读排版。数字、时间和操作提示使用 Inter 与设备中文字体，代码与机器 ID 使用 DM Mono。必要的小字号文本在 page/surface 上的目标对比度至少 4.5:1，text-4 仍只作装饰。
 
 ### 生产接入
 
@@ -367,9 +396,11 @@ node scripts/vendor.mjs /path/to/product/src/styles/kai --check
 
 ```sh
 npm run build
-npm run check
-npm test
+node scripts/export-prototype.mjs designs/mavericks-colors/_ds/kai-design-system --mode static-react
+npm run release:check
 ```
+
+第二步刷新仓库内配色示例的受管副本。最后一步检查产物、类型、测试、主题、模板与该副本的一致性。
 
 build 从源组件/类型生成入口、manifest、bundle、颜色 token 并刷新预览的公共 CSS 和组件 bundle。类型契约交给 TypeScript；adherence 仅保留可确信的规则，不再误拒绝原生属性。
 

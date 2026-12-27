@@ -4,6 +4,23 @@ React 产品从模块入口导入组件及类型。静态 React 原型使用本�
 
 `preview.html`、`examples/html-controls/` 和 `skills/kai-mavericks/` 都可离线运行。HTML 示例使用仓库内的样式，独立安装的 Mavericks 模板通过本地 HTTP 打开。`ui_kits/` 页面和 `components/` 下的 `*.card.html` 是编入 `preview.html` 的源卡片，其中的 JSX 卡片在作为原始 HTML 单独打开时通过 CDN 加载 React、ReactDOM 和 Babel。
 
+## 4.5 阅读与数字
+
+从 `styles.css` 加载本地字体。日常西文使用 Inter，中文优先使用设备上的苹方。字重维持正文 400、操作 500、标题与重点 600。英文刊头可用 `.kai-editorial` 和 Newsreader。控件与短摘要维持原有尺寸。
+
+```html
+<h1 class="kai-title">本周回顾</h1>
+<article class="kai-prose">
+  <p>第一段笔记。</p>
+  <p>第二段笔记。</p>
+</article>
+<div class="kai-stat-value kai-stat-value--number">14<sub>小时</sub></div>
+<time class="kai-tabular" datetime="2026-05-14">2026 年 5 月 14 日</time>
+<code class="kai-code">note_01HX08F4</code>
+```
+
+长文与 `textarea.kai-notes` 用 16px 字号、28px 行高、0.02em 字距。阅读时相邻的直接子段落间距为 20px。编辑框按实际换行显示，保留可访问名称。普通数字用 `.kai-number`，表格数字单元格用 `.kai-table-num`，日期、图表与变化读数用 `.kai-tabular`。DM Mono 仅用于代码与需要逐字符比对的标识。
+
 ## 公共接口
 
 | 职责 | 原生 HTML | 页面承担的行为 |

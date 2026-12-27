@@ -137,3 +137,60 @@ test('manifest types remain intact and all exports match current source hashes',
     assert.equal(manifest.sourceHashes[source], hash, source);
   }
 });
+
+test('StatCard preserves plain number strings and disambiguates names and formatted amounts', () => {
+  const card = (value, numeric) => render(element(ds.StatCard, { label: '本周', value, numeric }));
+  for (const value of [0, 14, '14', '-2.50']) assert.match(card(value), /kai-stat-value--number/);
+  for (const value of ['分歧提取器', 'v0.3', '01234', '2026 计划']) assert.doesNotMatch(card(value), /kai-stat-value--number/);
+  assert.match(card('12,345.67', true), /kai-stat-value--number">12,345\.67</);
+  assert.doesNotMatch(card('2026', false), /kai-stat-value--number/);
+  assert.doesNotMatch(card(14), /numeric=/);
+});
+
+test('DataTable keeps numbers right aligned without changing machine identifiers', () => {
+  const code = element('code', { className: 'kai-code' }, 'req_01');
+  const table = render(element(ds.DataTable, { columns: ['ID', '用量'], rows: [[code, '12,345.67']], align: { 用量: 'right' } }));
+  assert.match(table, /<code class="kai-code">req_01<\/code>/);
+  assert.match(table, /<td class="kai-table-num">12,345\.67<\/td>/);
+  assert.equal((table.match(/kai-table-num/g) || []).length, 1);
+});
+
+test('compact line charts keep long latest values inside a shared tick column', () => {
+  const props = { width: 326, height: 180, formatValue: value => value.toLocaleString('en-US', { minimumFractionDigits: 2 }) };
+  const chart = render(element(ds.LineChart, { ...props, data: [-4567, 12350, 12345.67, null] }));
+  const labels = [...chart.matchAll(/<text x="([^"]+)" y="([^"]+)"[^>]*>([^<]+)<\/text>/g)];
+  assert.equal(labels.at(-1)[3], '12,345.67');
+  assert.equal(labels.length, 3, 'the tick immediately beside the latest value is suppressed');
+  for (const label of labels) {
+    assert.equal(Number(label[1]), 322);
+    assert.match(label[0], /text-anchor:end/);
+    assert.match(label[0], /font-variant-numeric:tabular-nums/);
+    assert.match(label[0], /font-family:var\(--font-number\)/);
+  }
+  const heights = labels.map(m => Number(m[2])).sort((a, b) => a - b);
+  assert.ok(heights.slice(1).every((y, i) => y - heights[i] >= 15));
+  const flat = render(element(ds.LineChart, { ...props, data: [3, 3, 3] }));
+  assert.equal((flat.match(/<text /g) || []).length, 1);
+  const oversized = render(element(ds.LineChart, { ...props, width: 125, labels: ['2026-05-11', '2026-05-17'], data: [1, 2] }));
+  assert.match(oversized, /overflow-x:auto/);
+  assert.ok(Number(oversized.match(/viewBox="0 0 (\d+) /)[1]) > 125);
+});
+
+test('compact bars retain all data and both ends while thinning wide labels', () => {
+  const data = Array.from({ length: 8 }, (_, i) => ({ label: 'D' + i, value: i % 2 ? -12345.67 : 12345.67 }));
+  const chart = render(element(ds.BarChart, { width: 326, height: 180, data, formatValue: value => value.toLocaleString('en-US') }));
+  assert.equal((chart.match(/<rect /g) || []).length, data.length);
+  assert.equal((chart.match(/<title>D/g) || []).length, data.length);
+  assert.match(chart, />D0<\/text>/);
+  assert.match(chart, />D7<\/text>/);
+  const values = [...chart.matchAll(/<text x="([^"]+)" y="([^"]+)"[^>]*>-?12,345\.67<\/text>/g)];
+  assert.ok(values.length >= 2 && values.length < data.length);
+  for (const [i, match] of values.entries()) {
+    assert.match(match[0], /text-anchor:middle/);
+    assert.match(match[0], /font-variant-numeric:tabular-nums/);
+    const x = Number(match[1]), y = Number(match[2]);
+    assert.ok(x > 35 && x < 326 - 35);
+    assert.ok(y >= 12 && y < 180 - 22, 'negative values must clear category labels');
+    if (i > 0) assert.ok(x - Number(values[i - 1][1]) >= 70);
+  }
+});

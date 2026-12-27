@@ -17,16 +17,18 @@
   .app { max-width: 390px; margin: 0 auto; padding: 0 20px 72px; }
   .m-hero { padding: 40px 0 32px; text-align: center; }
   .m-prompt {
-    font-family: var(--font-serif); font-style: italic;
+    font-family: var(--font-ui);
     font-size: var(--text-body-sm); color: var(--text-3);
     margin-bottom: 10px;
   }
+  .kai-verse-text { font: var(--weight-text) var(--text-caption)/var(--leading-ui) var(--font-ui); }
   .vline-sep { display: flex; justify-content: center; margin: 4px 0 32px; }
   .vline-sep::before { content: ''; display: block; width: 1px; height: 32px; background: var(--border-2); }
   .m-section-label {
     font-family: var(--font-ui);
-    font-size: var(--text-caption);
-    color: var(--text-3);
+    font-size: var(--text-body);
+    font-weight: var(--weight-heading);
+    color: var(--text-1);
     margin: 24px 0 12px;
   }
   .add-row { display: flex; gap: 10px; margin: 12px 0 40px; }
@@ -41,7 +43,7 @@
     transition: opacity var(--duration-slow), transform var(--duration-slow);
   }
   .toast-area.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .date-label { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-3); }
+  .date-label { font-family: var(--font-number); font-variant-numeric: tabular-nums; font-size: var(--text-caption); color: var(--text-3); }
 </style>
 </head>
 <body>
@@ -105,6 +107,7 @@ function MobilePlanner() {
         <p className="m-prompt">只有一件。</p>
         <input
           className="kai-focus-input"
+          aria-label="今天最重要的一件事"
           value={focus}
           onChange={(e) => setFocus(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && focus.trim()) showToast('记下了。'); }}
@@ -118,7 +121,7 @@ function MobilePlanner() {
 
       <ds.VerseDivider>其余的事，慢慢来</ds.VerseDivider>
 
-      <div className="m-section-label">待办</div>
+      <h2 className="m-section-label">待办</h2>
 
       {items.length === 0 ? (
         <ds.EmptyState title="今天还是空的" body="这也是一种自由。想到什么，就写下来。" />
@@ -142,6 +145,7 @@ function MobilePlanner() {
         <input
           className="kai-input"
           style={{ flex: 1 }}
+          aria-label="新待办"
           placeholder="添加一件事……"
           maxLength="80"
           value={draft}
@@ -151,7 +155,7 @@ function MobilePlanner() {
         <ds.Button variant="secondary" style={{ whiteSpace: 'nowrap' }} onClick={addTask}>添加</ds.Button>
       </div>
 
-      <ds.NotesArea placeholder="随手记点什么……" rows={2} />
+      <ds.NotesArea aria-label="随手记" placeholder="随手记点什么……" rows={2} />
 
       <div className="m-spark">
         <span className="kai-progress-text">近 7 日</span>

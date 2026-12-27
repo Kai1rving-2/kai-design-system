@@ -1,23 +1,32 @@
-<!-- @dsCard group="Type" viewport="700x230" name="Mono 纯数据" subtitle="时间 · 数值 · 代码 · ID · 状态" -->
+<!-- @dsCard group="Type" viewport="700x275" name="数字与代码" subtitle="Inter 比例与等宽数字 · DM Mono 技术标识" -->
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字与代码</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { padding: 20px 24px; }
-  .lbl { font-family: var(--font-ui); font-size: var(--text-caption); color: var(--text-3); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+  .row + .row { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-1); }
+  .pair { display: grid; width: max-content; justify-items: end; font-size: var(--text-body-sm); }
+  .kai-code { font-size: var(--text-label); overflow-wrap: anywhere; }
+  .kai-caption { margin-top: 4px; }
 </style>
 </head>
 <body>
-<div style="display:flex;flex-direction:column;gap:10px;">
-  <div style="display:flex;gap:28px;font-family:var(--font-mono);font-size:var(--text-label);color:var(--text-2);">
-    <span>10:32</span><span>2026.09.10</span><span>v0.4.2</span><span>42.7%</span><span>3 / 12</span>
-  </div>
-  <div style="display:flex;gap:28px;font-family:var(--font-ui);font-size:var(--text-label);color:var(--text-1);">
-    <span>保存这一刻</span><span>继续阅读</span><span>打开地图</span>
-  </div>
+<div class="row">
+  <div class="kai-stat-value kai-stat-value--number">14<sub>小时</sub> 20<sub>分钟</sub></div>
+  <div>主指标用 Inter 比例数字<p class="kai-caption">数字 600，单位 13 / 400。项目名称用区块标题大小。</p></div>
 </div>
-<p class="lbl" style="margin-top:12px;">上面一行是 mono 的全部领土——机器知道的事。下面一行是 Sans——人在做的事。按钮不是机器知道的事，按钮是人在做的事情。「mono = 机器知道的事」因此更纯粹了。</p>
+<div class="row">
+  <div class="pair kai-tabular"><span>1,111.11</span><span>8,888.88</span></div>
+  <div>对齐和变化的读数用 Inter 等宽数字<p class="kai-caption">表格数字列右对齐。时间、图表、计数保持位宽稳定。</p></div>
+</div>
+<div class="row">
+  <code class="kai-code">note_01HX08F4</code>
+  <div>代码与机器标识用 DM Mono<p class="kai-caption">逐个字符核对时，字母、数字与符号占用相同宽度。</p></div>
+</div>
 </body>
 </html>

@@ -1,33 +1,28 @@
-<!-- @dsCard group="Charts" viewport="700x250" name="图表语言" subtitle="数据线 2px · 网格中性 · mono 标数" -->
+<!-- @dsCard group="Charts" viewport="700x236" name="图表文字与线条" subtitle="Inter 等宽数字 · 优先显示末值" -->
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表文字与线条</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { padding: 20px 24px; }
-  .lbl { font-family: var(--font-ui); font-size: var(--text-caption); color: var(--text-3); }
+  .spec { display: grid; grid-template-columns: minmax(88px, 28%) 1fr; align-items: center; gap: 16px; }
+  .spec > :nth-child(even) { color: var(--text-2); font-size: var(--text-label); }
+  .data, .grid { border-top: 2px solid var(--accent); }
+  .grid { border-top: 1px solid var(--border-1); }
+  .values { text-align: right; font-size: var(--text-caption); }
+  .event { padding-left: var(--space-2); border-left: 1px solid var(--border-2); font-size: var(--text-caption); }
 </style>
 </head>
 <body>
-<div style="display:flex;flex-direction:column;gap:14px;">
-  <div style="display:flex;align-items:center;gap:16px;">
-    <svg width="180" height="24"><line x1="0" y1="12" x2="180" y2="12" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>
-    <span class="lbl">数据线 2px steel blue —— 全系统唯一比边框粗的线</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <svg width="180" height="24"><line x1="0" y1="12" x2="180" y2="12" stroke="var(--border-1)" stroke-width="1"/></svg>
-    <span class="lbl">网格 1px 中性 · 只有水平线，永远比数据淡</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <span style="font-family:var(--font-mono);font-size:var(--text-label);color:var(--text-2);">14.0&nbsp;&nbsp;9.9&nbsp;&nbsp;5.8</span>
-    <span class="lbl">数值标注 mono（Data 归 mono），不用图例</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:16px;">
-    <span style="font-family:var(--font-serif);font-style:italic;font-size:var(--text-body-sm);color:var(--text-2);">垦丁回来那天</span>
-    <span class="lbl">事件注释 = 1px 竖线 + serif 斜体（人的批注）</span>
-  </div>
+<div class="spec">
+  <span class="data"></span><span>趋势线 2px，用强调色突出数据。</span>
+  <span class="grid"></span><span>水平网格 1px，使用中性边框色。</span>
+  <div class="values kai-tabular"><strong>12,345.67</strong><br>8,601.00</div><span>折线末值与刻度右对齐。相邻文字挤在一起时优先保留末值。</span>
+  <span class="event">首次发布</span><span>用界面正体标明事件，竖线对准时间点。</span>
+  <span class="kai-caption">暂无数据</span><span>窄屏柱状图减少文字密度，保留全部有效柱子。</span>
 </div>
-<p class="lbl" style="margin-top:12px;">无阴影、无渐变填充；空态 mono「正在读取……」。</p>
 </body>
 </html>

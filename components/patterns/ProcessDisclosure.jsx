@@ -29,7 +29,7 @@ export function ProcessDisclosure({ status = 'idle', title, message, children, o
     </div>
     <div aria-busy={current === 'running'}>
       {hasDetails ? <div id={detailId} className="kai-process-detail" hidden={!open}>{children}</div> : null}
-      {current === 'error' && onRetry ? <div className="kai-process-actions"><Button variant="secondary" leadingIcon={<Icon name="refresh" size={16} />} onClick={onRetry}>{retryLabel}</Button></div> : null}
+      {current === 'error' && onRetry ? <div className="kai-process-actions"><Button variant="primary" leadingIcon={<Icon name="refresh" size={16} />} onClick={onRetry}>{retryLabel}</Button></div> : null}
     </div>
   </section>;
 }

@@ -1,19 +1,33 @@
-<!-- @dsCard group="Mobile" viewport="700x200" name="字号塌缩" subtitle="只动大字档 · 小的依然小" -->
+<!-- @dsCard group="Mobile" viewport="700x220" name="移动端排版" subtitle="收紧大标题，保持阅读字号" -->
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>移动端排版</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { padding: 20px 24px; }
-  .lbl { font-family: var(--font-ui); font-size: var(--text-caption); color: var(--text-3); }
+  .samples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 24px 64px; }
+  .kai-title { margin: 8px 0; }
+  .phone .kai-title { font-size: 24px; }
+  .desktop .kai-title { font-size: 28px; }
+  .note { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border-1); }
 </style>
 </head>
 <body>
-<div style="display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;">
-  <div><p style="font-family:var(--font-serif);font-weight:var(--weight-editorial);font-size:44px;line-height:1.1;">桌面 44</p><p class="lbl" style="margin-top:6px;">Display</p></div>
-  <div><p style="font-family:var(--font-serif);font-weight:var(--weight-editorial);font-size:28px;line-height:1.15;">移动 28</p><p class="lbl" style="margin-top:6px;">375px 宽下的 Display</p></div>
+<div class="samples">
+  <div class="desktop">
+    <p class="kai-caption">桌面 · 28 / 600</p>
+    <p class="kai-title">本周回顾</p>
+    <p class="kai-prose">给思考留一点空白。</p>
+  </div>
+  <div class="phone">
+    <p class="kai-caption">手机 · 24 / 600</p>
+    <p class="kai-title">本周回顾</p>
+    <p class="kai-prose">给思考留一点空白。</p>
+  </div>
 </div>
-<p class="lbl" style="margin-top:14px;">塌缩只发生在 Display / Title；Body 以下档位不动——层级关系不变，只变绝对尺寸。</p>
+<p class="note kai-caption">760px 及以下收紧展示标题，480px 及以下收紧页面标题。笔记保持 16 / 28，触控输入至少 16px。</p>
 </body>
 </html>

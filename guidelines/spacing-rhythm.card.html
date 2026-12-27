@@ -1,22 +1,22 @@
-<!-- @dsCard group="Spacing" viewport="700x280" name="排版节奏" subtitle="签名层：断行与诗句感" -->
+<!-- @dsCard group="Spacing" viewport="700x260" name="连续阅读" subtitle="16px 正文 · 28px 行高 · 20px 段距" -->
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连续阅读</title>
 <link rel="stylesheet" href="../styles.css">
 <style>
   body { padding: 20px 24px; }
-  .lbl { font-family: var(--font-ui); font-size: var(--text-caption); color: var(--text-3); }
+  .kai-prose { max-width: 32em; }
+  .kai-caption { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--border-1); }
 </style>
 </head>
 <body>
-<p style="font-family:var(--font-serif);font-size:var(--text-body);line-height:2;color:var(--text-2);">
-安静为底，<br />利落为骨。<br /><br />这套系统不为装饰而存在——<br />它退到背后，<br />让你的思维和工作<br />浮上来。</p>
-<div class="kai-verse-divider" style="margin:20px 0;">
-  <div class="kai-verse-line"></div>
-  <div class="kai-verse-text">看得见底，但不浅薄</div>
-  <div class="kai-verse-line"></div>
-</div>
-<p class="lbl">主动断行、诗句分割线、上下垂直线的引用块——这些全部留在 Signature 层，出现在编辑性内容里，而不是每个页面的义务。</p>
+<article class="kai-prose">
+  <p>这周我试着把早上的前 25 分钟留给自己。关掉通知，打开笔记本，写下今天最想弄清楚的一个问题。</p>
+  <p>周四，我在纸上画了三版首页。一直到把它们并排放在一起，才发现每一版都在抢着告诉我，今天还有多少事没做。</p>
+</article>
+<p class="kai-caption">长文与笔记使用 0.02em 字距。阅读时用独立段落，编辑时保留实际换行。任务行与短摘要保持紧凑。</p>
 </body>
 </html>

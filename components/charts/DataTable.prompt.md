@@ -1,6 +1,6 @@
-数据表：sans 表头 + sans 正文 + 1px 行分隔，数字列 mono 右对齐（Data 归 mono）。
+数字列设置 `align` 为 `right`，单元格使用 Inter 等宽数字和右对齐。机器标识可用 `<code className="kai-code">`。
 ```jsx
-<DataTable columns={['轮次', '特征', 'AUC']} align={{ AUC: 'right' }}
+<DataTable columns={['轮次', '特征', 'AUC']} align={{ 特征: 'right', AUC: 'right' }}
   rows={[['第 4 轮', '48', '0.812']]} />
 ```
-行数多时每页 ≤ 12 行；hover 只变底色。
+窄屏先核对长数值和列宽。必要时为表格单独提供横向滚动区域。

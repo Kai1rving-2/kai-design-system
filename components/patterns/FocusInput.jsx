@@ -18,9 +18,9 @@ export function FocusInput({
     <div className="kai-focus-zone" style={{ padding: '72px 0 56px', textAlign: 'center' }}>
       <div id={eyebrowId} className="kai-eyebrow" style={{ justifyContent: 'center', marginBottom: 28 }}>{eyebrow}</div>
       <p id={promptId} style={{
-        fontFamily: 'var(--font-serif)', fontWeight: 'var(--weight-display)',
+        fontFamily: 'var(--font-ui)', fontWeight: 'var(--weight-display)',
         fontSize: 'var(--text-body-sm)', color: 'var(--text-3)',
-        fontStyle: 'italic', marginBottom: 'var(--space-4)', letterSpacing: '0.04em',
+        marginBottom: 'var(--space-4)',
       }}>{prompt}</p>
       <input
         className={`kai-focus-input ${className}`.trim()}
@@ -43,9 +43,8 @@ export function FocusInput({
         {...rest}
       />
       <div id={hintId} style={{
-        fontFamily: 'var(--font-mono)', fontSize: 'var(--text-caption)',
-        color: 'var(--text-3)', letterSpacing: '0.1em',
-        textTransform: 'uppercase', marginTop: 'var(--space-4)',
+        fontFamily: 'var(--font-ui)', fontSize: 'var(--text-caption)',
+        color: 'var(--text-3)', marginTop: 'var(--space-4)',
         opacity: showHint ? 1 : 0, transition: 'opacity var(--duration-slow)',
       }}>{hint}</div>
     </div>

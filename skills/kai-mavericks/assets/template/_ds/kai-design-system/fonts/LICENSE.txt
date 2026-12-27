@@ -1,9 +1,17 @@
 KAI Design System — bundled font notices
 ========================================
 
-The bundled Source Serif 4 and DM Mono WOFF2 Latin / Latin Extended subsets
+The bundled Inter, Newsreader, Source Serif 4 and DM Mono WOFF2 subsets
 remain under the SIL Open Font License 1.1, not the project's code license.
 The full license is in OFL.txt in this directory.
+
+Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
+Latin variable, normal. Distributed unchanged from @fontsource-variable/inter 6.0.1.
+
+Newsreader: Copyright 2020 The Newsreader Project Authors
+(http://github.com/productiontype/Newsreader).
+Latin variable, normal and italic. Distributed unchanged from
+@fontsource-variable/newsreader 6.0.1.
 
 Source Serif 4: Copyright 2014 - 2023 Adobe (http://www.adobe.com/),
 with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark

@@ -22,7 +22,7 @@ test('authored themes check actual text and action pairs and preserve RGB genera
   const defaultTheme = { name: 'Default', pairs: validateTheme(resolveTheme(base), Object.keys(base), 'Default') };
   for (const { name, pairs } of [defaultTheme, ...dallas]) {
     assert.ok(pairs.every(pair => pair.contrast >= 4.5), name);
-    for (const [foreground, background] of [['danger', 'sunken'], ['text-2', 'fresh-wash'], ['text-3', 'page']]) {
+    for (const [foreground, background] of [['danger', 'sunken'], ['text-2', 'fresh-wash'], ['text-2', 'surface'], ['text-3', 'page']]) {
       assert.ok(pairs.some(pair => pair.foreground === foreground && pair.background === background), `${name} ${foreground}/${background}`);
     }
   }
@@ -30,7 +30,9 @@ test('authored themes check actual text and action pairs and preserve RGB genera
 
 test('completed task text and focus placeholders use the validated text tokens', () => {
   const css = fs.readFileSync(path.join(root, 'components/components.css'), 'utf8');
-  assert.match(css, /\.kai-task--done\s*\{[^}]*background:\s*var\(--fresh-wash\)/);
+  assert.match(css, /\.kai-task\s*\{[^}]*background:\s*var\(--surface\)/);
+  assert.doesNotMatch(css, /\.kai-task--done\s*\{[^}]*background/);
+  assert.match(css, /\.kai-task--done \.kai-checkbox span\s*\{[^}]*text-decoration:\s*line-through/);
   assert.match(css, /\.kai-task--done \.kai-checkbox span\s*\{[^}]*color:\s*var\(--text-2\)/);
   assert.match(css, /\.kai-focus-input::placeholder\s*\{[^}]*color:\s*var\(--text-3\)/);
 });

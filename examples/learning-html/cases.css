@@ -1,6 +1,6 @@
 /* 三个课程案例共用的排版。视觉 token 与基础组件均来自 ../../styles.css。 */
 .case-shell { max-width: var(--max-w-content); }
-.case-meta { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--text-3); }
+.case-meta { font-family: var(--font-number); font-variant-numeric: tabular-nums; font-size: var(--text-caption); color: var(--text-3); }
 .case-header { padding: var(--space-16) 0 var(--space-10); }
 .case-header h1 { margin: var(--space-3) 0 var(--space-4); font-size: var(--text-title); font-weight: var(--weight-heading); line-height: var(--leading-tight); }
 .case-header p:not(.kai-eyebrow) { max-width: var(--max-w-text); color: var(--text-2); line-height: 1.75; }

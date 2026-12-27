@@ -116,3 +116,22 @@ test('guide inline rendering preserves code, bold and link combinations', async 
   assert.match(html, /<a href="\.\/tokens\/colors\.json"><strong><code>Token<\/code><\/strong><\/a>/);
   assert.match(html, /<strong>Strong<\/strong> and <code>code<\/code>/);
 });
+
+test('standalone gallery links directly to the sample and carries the upgrade prompt', async t => {
+  const { rebuildGallery } = await import('../scripts/gallery.mjs');
+  const { esbuild } = await import('../scripts/toolchain.mjs');
+  const dir = galleryFixture(t);
+  fs.mkdirSync(path.join(dir, 'docs'));
+  fs.writeFileSync(path.join(dir, 'docs/sync-v4.5.md'), '同步排版');
+  fs.writeFileSync(path.join(dir, 'cards/note.html'), '<body>Note</body>');
+  fs.writeFileSync(path.join(dir, 'readme.md'), '[Note](./cards/note.html) [Prompt](./docs/sync-v4.5.md) [Other](./other.html)');
+  const html = await rebuildGallery({
+    root: dir, shell: fixtureShell, bundle: '', startingPoints: [], esbuild: esbuild(),
+    cards: [{ path: 'cards/note.html', name: 'Note', group: 'Type', viewport: '700x300' }],
+  });
+  const cardId = html.match(/<section class="ds-card" id="(card-\w+)"/)[1];
+  assert.ok(html.includes('href="#' + cardId + '">Note</a>'));
+  assert.ok(html.includes('href="./other.html">Other</a>'));
+  const download = html.match(/download="sync-v4\.5\.md" href="data:text\/markdown;charset=utf-8;base64,([^"]+)"/);
+  assert.equal(Buffer.from(download[1], 'base64').toString(), '同步排版');
+});

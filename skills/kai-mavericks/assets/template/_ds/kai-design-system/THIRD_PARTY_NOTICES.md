@@ -4,9 +4,11 @@ The root `LICENSE` licenses original KAI project code under MIT. It does **not**
 
 ## Fonts (bundled files and fonts embedded in preview)
 
+- Inter — Copyright 2020 The Inter Project Authors, [upstream](https://github.com/rsms/inter). Latin variable regular via `@fontsource-variable/inter` 6.0.1.
+- Newsreader — Copyright 2020 The Newsreader Project Authors, [upstream](https://github.com/productiontype/Newsreader). Latin variable regular and italic via `@fontsource-variable/newsreader` 6.0.1.
 - Source Serif 4 — Copyright 2014–2023 Adobe, Reserved Font Name “Source”; [upstream license](https://github.com/adobe-fonts/source-serif/blob/release/LICENSE.md).
 - DM Mono — Copyright 2020 The DM Mono Project Authors; [upstream license](https://github.com/google/fonts/blob/main/ofl/dmmono/OFL.txt).
-- Both font families remain under SIL Open Font License 1.1. See [`fonts/LICENSE.txt`](fonts/LICENSE.txt) for notices and [`fonts/OFL.txt`](fonts/OFL.txt) for the complete terms. The bundled WOFF2 files are Latin subsets.
+- All four font families remain under SIL Open Font License 1.1. See [`fonts/LICENSE.txt`](fonts/LICENSE.txt) for notices and [`fonts/OFL.txt`](fonts/OFL.txt) for the complete terms. The bundled WOFF2 files are Latin subsets.
 
 ## Bundled preview runtime
 

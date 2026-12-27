@@ -21,7 +21,7 @@
   .flow-nav-note, .flow-eyebrow { font:var(--weight-medium) var(--text-caption)/var(--leading-ui) var(--font-ui); color:var(--text-3); }
   .flow-hero { padding:52px 0 30px; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; }
   .flow-hero h1 { font:var(--weight-heading) var(--text-title)/var(--leading-tight) var(--font-ui); color:var(--text-1); margin:10px 0 8px; }
-  .flow-hero p { font:var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); color:var(--text-2); max-width:550px; }
+  .flow-hero p { font:var(--weight-text) var(--text-lead)/var(--leading-ui) var(--font-ui); color:var(--text-2); max-width:550px; }
   .flow-layout { display:grid; grid-template-columns:minmax(0,1fr) 248px; gap:30px; align-items:start; }
   .flow-main { min-width:0; display:flex; flex-direction:column; gap:20px; }
   .flow-search .kai-field { flex:1; min-width:0; }
@@ -31,12 +31,11 @@
   .flow-demo-actions { display:flex; gap:12px; align-items:center; margin-top:12px; }
   .flow-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:6px 0 4px; }
   .flow-section-head h2 { margin:0; color:var(--text-1); font:var(--weight-heading) var(--text-heading)/var(--leading-heading) var(--font-ui); }
-  .flow-results-meta { color:var(--text-3); font:var(--weight-text) var(--text-caption)/var(--leading-ui) var(--font-ui); }
   .flow-result { border-top:1px solid var(--border-1); padding:18px 2px 19px; }
   .flow-result:last-child { border-bottom:1px solid var(--border-1); }
-  .flow-result-meta { color:var(--text-3); font:var(--weight-medium) var(--text-caption)/var(--leading-ui) var(--font-ui); margin-bottom:7px; }
-  .flow-result h3 { color:var(--text-1); font:var(--weight-heading) var(--text-body)/var(--leading-ui) var(--font-ui); margin:0 0 6px; }
-  .flow-result p { color:var(--text-2); font:var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); margin:0; }
+  .flow-result-meta { color:var(--text-3); font:var(--weight-medium) var(--text-caption)/var(--leading-ui) var(--font-ui); font-variant-numeric:tabular-nums; margin-bottom:7px; }
+  .flow-result h3 { color:var(--text-1); font:var(--weight-heading) var(--text-lead)/var(--leading-ui) var(--font-ui); margin:0 0 6px; }
+  .flow-result p { color:var(--text-2); font:var(--weight-text) var(--text-body)/var(--leading-ui) var(--font-ui); margin:0; }
   .flow-aside h2 { color:var(--text-1); font:var(--weight-heading) var(--text-body-sm)/var(--leading-ui) var(--font-ui); margin:0 0 12px; }
   .flow-aside p, .flow-aside li { color:var(--text-2); font:var(--weight-text) var(--text-body-sm)/var(--leading-ui) var(--font-ui); }
   .flow-aside p { margin:0 0 14px; }
@@ -65,13 +64,13 @@ const notes = [
 ];
 
 function Demo() {
-  const [draft, setDraft] = React.useState('交互');
-  const [committed, setCommitted] = React.useState('交互');
+  const [draft, setDraft] = React.useState('输入');
+  const [committed, setCommitted] = React.useState('输入');
   const [phase, setPhase] = React.useState('ready');
   const [error, setError] = React.useState('');
   const [showHelp, setShowHelp] = React.useState(true);
   const timer = React.useRef(null);
-  const attempted = React.useRef('交互');
+  const attempted = React.useRef('输入');
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const results = notes.filter(item => `${item.kind} ${item.title} ${item.body}`.includes(committed));
@@ -106,12 +105,12 @@ function Demo() {
           <div className="flow-demo-actions"><ds.Button variant="text" onClick={() => run(true)}>模拟一次读取失败</ds.Button></div>
         </ds.Surface>
 
-        <ds.ProcessDisclosure status={status} title="整理线索" message={phase === 'loading' ? '正在检索本地资料……' : phase === 'error' ? '这次没有读取成功，上一次结果仍在。' : '当前结果已整理好。'} onRetry={() => run(false, attempted.current)}>
+        <ds.ProcessDisclosure status={status} title="整理线索" message={phase === 'loading' ? '正在检索本地资料……' : phase === 'error' ? '这次读取失败，已保留上次结果。' : (results.length ? '结果已更新。' : '本次没有匹配项。')} onRetry={() => run(false, attempted.current)}>
           <p>此页只演示界面行为。失败后保留上一次结果，重试使用刚才的检索词。</p>
         </ds.ProcessDisclosure>
 
         <ds.Surface variant="plain">
-          <div className="flow-section-head"><h2>找到的线索</h2><span className="flow-results-meta">{phase === 'ready' ? `${results.length} 条结果` : '上一次结果'}</span></div>
+          <div className="flow-section-head"><h2>找到的线索</h2><span className="flow-results-meta kai-caption kai-tabular">{phase === 'ready' ? `${results.length} 条结果` : '上一次结果'}</span></div>
           {results.length ? <div>{results.map((item, index) => <article className="flow-result" key={item.title}>
             <div className="flow-result-meta">{String(index + 1).padStart(2, '0')} / {item.kind}</div>
             <h3>{item.title}</h3><p>{item.body}</p>

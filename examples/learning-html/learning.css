@@ -4,16 +4,16 @@
   color: var(--text-3);
   font-size: var(--text-caption);
 }
-.lesson-meta { font-family: var(--font-mono); }
+.lesson-meta { font-family: var(--font-number); font-variant-numeric: tabular-nums; }
 .lesson-heading { padding: var(--space-16) 0 var(--space-10); }
 .lesson-heading--legacy { border-top: 1px solid var(--border-1); margin-top: var(--space-12); }
 .case-list { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
 .case-list a { display: grid; grid-template-columns: 132px 1fr auto; align-items: center; gap: var(--space-4); min-height: 76px; padding: var(--space-4); border: 1px solid var(--border-1); color: var(--text-2); text-decoration: none; }
 .case-list a:hover { background: var(--page); border-color: var(--border-2); }
 .case-list a:focus-visible { outline: 2px solid var(--accent); }
-.case-list-index { font-family: var(--font-mono); font-size: var(--text-caption); }
+.case-list-index { font-family: var(--font-number); font-variant-numeric: tabular-nums; font-size: var(--text-caption); }
 .case-list strong { color: var(--text-1); font-size: var(--text-body); font-weight: var(--weight-emphasis); }
-.case-list a span:last-child { font-size: var(--text-body-sm); }
+.case-list a > span:last-child { font-size: var(--text-body-sm); }
 @media (max-width: 760px) { .case-list a { grid-template-columns: 1fr; gap: var(--space-1); } }
 .lesson-heading h1 {
   margin: var(--space-4) 0;
@@ -52,7 +52,7 @@
 }
 .control-row { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
 .control-row label { display: flex; justify-content: space-between; font-size: var(--text-label); font-weight: var(--weight-medium); }
-.control-row output { font-family: var(--font-mono); font-weight: var(--weight-text); color: var(--text-2); }
+.control-row output { font-family: var(--font-number); font-variant-numeric: tabular-nums; font-weight: var(--weight-text); color: var(--text-2); }
 .control-row input { width: 100%; accent-color: var(--accent); cursor: pointer; }
 .answer-options { display: grid; gap: var(--space-2); border: 0; }
 .answer-option {
